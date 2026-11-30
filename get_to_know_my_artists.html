@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>get to know my artists — personal scrapbook journal</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Instrument Serif, Eagle Lake, Covered By Your Grace, Mrs Saint Delafield (Beth Ellen strictly removed) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Eagle+Lake&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===================================================================== */
+    /* 1. ULTRA-SMOOTH DESIGN TOKENS & TYPOGRAPHY                            */
+    /* ===================================================================== */
+    :root {
+      --font-serif-main: 'Instrument Serif', Georgia, serif;
+      --font-decorative: 'Eagle Lake', cursive;
+      --font-handwritten: 'Covered By Your Grace', cursive;
+      --font-signature: "Mom's Signature", 'Mrs Saint Delafield', cursive;
+
+      --paper-cream: #fdfaf5;
+      --paper-pink: #f8c6d8;
+      --paper-pink-soft: #fdeef4;
+      --matcha-soft: #edf5df;
+      --matcha-accent: #9bb86c;
+      --ink-brown: #4a3b38;
+      --ink-soft: #7c6863;
+      --cherry-rose: #d44d69;
+
+      --ease-silky: cubic-bezier(0.22, 1, 0.36, 1);
+      --ambient-shadow: 0 20px 50px rgba(175, 118, 136, 0.16);
+      --card-shadow: 0 12px 32px rgba(150, 102, 118, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f8f2ec;
+      color: var(--ink-brown);
+      font-family: var(--font-handwritten);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Typography Utility Classes (Only the 4 approved fonts) */
+    .font-instrument { font-family: var(--font-serif-main); }
+    .font-eagle { font-family: var(--font-decorative); }
+    .font-grace { font-family: var(--font-handwritten); }
+    .font-signature { font-family: var(--font-signature); }
+
+    /* Tactile Paper Grain Overlay */
+    .paper-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Silky Polka Dot Backdrop */
+    .bg-polka-cream {
+      background-color: #fbf7f1;
+      background-image:
+        radial-gradient(rgba(196, 173, 165, 0.42) 2.2px, transparent 2.2px),
+        linear-gradient(180deg, #fcf9f4 0%, #f7efe8 100%);
+      background-size: 28px 28px, 100% 100%;
+    }
+
+    /* Soft Pastel Pink Scrapbook Poster Surface (Poster 2 Inspired) */
+    .bg-pink-poster {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255, 224, 236, 0.65) 0%, transparent 50%),
+        radial-gradient(rgba(255, 255, 255, 0.32) 1.5px, transparent 1.5px),
+        linear-gradient(145deg, #f9c7d9 0%, #f4aec7 52%, #efa0bd 100%);
+      background-size: 100% 100%, 100% 100%, 18px 18px, 100% 100%;
+    }
+
+    /* Smooth Lined & Graph Journal Papers */
+    .bg-lined-paper {
+      background-color: #fffefb;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(224, 211, 204, 0.55) 28px
+      );
+    }
+
+    .bg-grid-paper {
+      background-color: #fffefb;
+      background-image:
+        linear-gradient(to right, rgba(169, 190, 142, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(169, 190, 142, 0.18) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    /* Soft Gingham Layers */
+    .bg-gingham-pink {
+      background-color: #fff7fa;
+      background-image:
+        linear-gradient(90deg, rgba(246, 180, 203, 0.24) 50%, transparent 50%),
+        linear-gradient(rgba(246, 180, 203, 0.24) 50%, transparent 50%);
+      background-size: 22px 22px;
+    }
+
+    .bg-gingham-matcha {
+      background-color: #f8fbf2;
+      background-image:
+        linear-gradient(90deg, rgba(176, 206, 134, 0.26) 50%, transparent 50%),
+        linear-gradient(rgba(176, 206, 134, 0.26) 50%, transparent 50%);
+      background-size: 20px 20px;
+    }
+
+    /* Frosted Glassmorphism Toolbars & Drawers */
+    .glass-bar {
+      background: rgba(255, 253, 250, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 30px rgba(165, 114, 130, 0.08);
+    }
+
+    .glass-drawer {
+      background: rgba(255, 251, 248, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(135, 86, 104, 0.22);
+    }
+
+    /* Silky Die-Cut Sticker Effect */
+    .sticker-diecut {
+      filter:
+        drop-shadow(0 0 2.5px #ffffff)
+        drop-shadow(0 0 2.5px #ffffff)
+        drop-shadow(0 6px 12px rgba(120, 78, 92, 0.18));
+      transition: transform 0.35s var(--ease-silky), filter 0.35s var(--ease-silky);
+    }
+    .sticker-diecut:hover {
+      transform: translateY(-2px) scale(1.04) rotate(-1.5deg);
+    }
+
+    /* Soft Translucent Washi Tape */
+    .washi-tape {
+      position: relative;
+      border-radius: 6px;
+      box-shadow: 0 3px 10px rgba(120, 82, 94, 0.1);
+      opacity: 0.92;
+      backdrop-filter: blur(2px);
+    }
+
+    .washi-matcha-plaid {
+      background-color: rgba(203, 226, 168, 0.88);
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.45) 50%, transparent 50%),
+        linear-gradient(rgba(255,255,255,0.45) 50%, transparent 50%);
+      background-size: 10px 10px;
+    }
+
+    .washi-pink-dots {
+      background-color: rgba(249, 198, 215, 0.9);
+      background-image: radial-gradient(#ffffff 1.8px, transparent 1.8px);
+      background-size: 9px 9px;
+    }
+
+    .washi-cream-stripe {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(248, 232, 198, 0.9),
+        rgba(248, 232, 198, 0.9) 6px,
+        rgba(255, 251, 242, 0.9) 6px,
+        rgba(255, 251, 242, 0.9) 12px
+      );
+    }
+
+    /* Soft Rounded Frames (No harsh borders) */
+    .soft-polaroid {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 22px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.4s var(--ease-silky), box-shadow 0.4s var(--ease-silky);
+    }
+    .soft-polaroid:hover {
+      box-shadow: 0 18px 38px rgba(150, 102, 118, 0.18);
+    }
+
+    .soft-matcha-card {
+      background: linear-gradient(180deg, #f9fcf3 0%, #f2f8e6 100%);
+      padding: 10px;
+      border-radius: 22px;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Smooth Silky Digicam Frame */
+    .digicam-frame {
+      background: linear-gradient(150deg, #f9fafb 0%, #e5e7eb 55%, #d1d5db 100%);
+      border-radius: 24px;
+      padding: 12px 14px 16px 14px;
+      box-shadow:
+        0 16px 36px rgba(110, 82, 92, 0.18),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+      transition: transform 0.45s var(--ease-silky);
+    }
+
+    /* Personal ID Card (Smooth Rounded Magazine Aesthetic) */
+    .personal-id-card {
+      background-color: #fffef9;
+      background-image: radial-gradient(rgba(243, 211, 148, 0.42) 1.5px, transparent 1.5px);
+      background-size: 12px 12px;
+      border-radius: 24px;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Glossy Red Apple Keychain Frame (Poster 2 Inspired) */
+    .apple-charm-frame {
+      background: radial-gradient(circle at 30% 25%, #ff6b7a 0%, #d92b43 65%, #a81c30 100%);
+      border-radius: 44% 44% 48% 48% / 42% 42% 55% 55%;
+      padding: 16px 14px 14px 14px;
+      box-shadow:
+        0 14px 30px rgba(168, 28, 48, 0.28),
+        inset 0 3px 6px rgba(255, 255, 255, 0.55);
+    }
+
+    /* Scalloped Rosette Badge Frame (Poster 2 Inspired) */
+    .rosette-badge {
+      background: repeating-conic-gradient(
+        from 0deg,
+        #3b3538 0deg 15deg,
+        #9ee4f5 15deg 30deg
+      );
+      border-radius: 9999px;
+      padding: 11px;
+      box-shadow: 0 12px 28px rgba(90, 68, 78, 0.2);
+    }
+
+    /* Realistic Soft Metallic Spiral Spine */
+    .spiral-spine {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      width: 40px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .spiral-ring {
+      width: 46px;
+      height: 14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .spiral-hole {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(92, 74, 70, 0.55);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.35);
+    }
+
+    .spiral-wire {
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      top: 2px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f3f4f6 0%, #9ca3af 55%, #6b7280 100%);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.22);
+    }
+
+    .spiral-wire-bottom {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 1px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #e5e7eb 0%, #9ca3af 100%);
+    }
+
+    /* Seamless Inline Inputs */
+    .journal-input {
+      background: transparent;
+      border-radius: 10px;
+      transition: background-color 0.25s var(--ease-silky), box-shadow 0.25s var(--ease-silky);
+      width: 100%;
+    }
+    .edit-mode .journal-input,
+    .cover-editable:hover {
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 0 0 1.5px rgba(226, 138, 166, 0.45);
+      padding: 2px 6px;
+    }
+    .journal-input:focus,
+    .cover-editable:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 0 2.5px rgba(226, 138, 166, 0.45);
+    }
+
+    /* Freeform Draggable Placed Sticker on Journal Pages */
+    .placed-sticker-node {
+      position: absolute;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      z-index: 25;
+      transition: filter 0.25s var(--ease-silky);
+    }
+    .placed-sticker-node:active {
+      cursor: grabbing;
+    }
+    .placed-sticker-node.selected-sticker {
+      outline: 2px dashed #e26d8d;
+      outline-offset: 6px;
+      border-radius: 16px;
+      z-index: 30;
+    }
+
+    /* Tactile Book Card Hover */
+    .book-cover-card {
+      transition: transform 0.45s var(--ease-silky), box-shadow 0.45s var(--ease-silky);
+      box-shadow: var(--card-shadow);
+    }
+    .book-cover-card:hover {
+      transform: translateY(-8px) rotate(-1deg);
+      box-shadow: 0 24px 48px rgba(155, 100, 118, 0.22);
+    }
+
+    /* Silky Page Entrance Animation */
+    @keyframes silkyReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-silky {
+      animation: silkyReveal 0.42s var(--ease-silky) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(196, 162, 172, 0.55);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-polka-cream paper-grain selection:bg-pink-200 selection:text-stone-800">
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="global-image-input" accept="image/*" class="hidden" />
+  <input type="file" id="global-json-input" accept=".json,application/json" class="hidden" />
+
+  <!-- Floating Toast Pill (Smooth Glass) -->
+  <div id="toast-banner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-500 ease-out">
+    <div class="glass-drawer rounded-full px-5 py-2.5 flex items-center gap-2.5 text-stone-800 border border-white/80">
+      <span id="toast-icon" class="text-lg">🍓</span>
+      <span id="toast-text" class="font-grace text-xl tracking-wide">Saved smoothly!</span>
+    </div>
+  </div>
+
+  <!-- Photo Zoom Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-md hidden items-center justify-center p-4 transition-opacity" onclick="closeLightbox()">
+    <div class="relative max-w-2xl w-full bg-[#fffefb] p-5 pb-8 rounded-[32px] shadow-2xl animate-silky" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-rose-400 hover:bg-rose-500 text-white font-bold shadow-lg flex items-center justify-center transition">✕</button>
+      <img id="lightbox-img" src="" alt="Scrapbook Zoom" class="w-full max-h-[72vh] object-contain rounded-[22px] bg-stone-50" />
+      <p id="lightbox-caption" class="mt-3 text-center font-grace text-stone-700 text-2xl"></p>
+    </div>
+  </div>
+
+  <!-- New Book Creation Modal -->
+  <div id="new-book-modal" class="fixed inset-0 z-50 bg-stone-900/45 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-[#fffefb] rounded-[32px] max-w-md w-full p-7 shadow-2xl relative animate-silky">
+      <div class="washi-tape washi-matcha-plaid w-28 h-6 mx-auto -mt-10 mb-3"></div>
+      <h2 class="font-instrument text-4xl text-center text-stone-800 mb-1">Create a New Scrapbook</h2>
+      <p class="font-grace text-center text-stone-500 text-xl mb-5">Add a fresh journal to your shelf</p>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block font-grace text-xl text-stone-700 mb-1">Book Title (e.g., J-Pop, Actors, Comfort Duos)</label>
+          <input id="new-book-title" type="text" placeholder="My Comfort Artists..." class="w-full px-4 py-2.5 rounded-2xl bg-pink-50/60 font-instrument text-2xl text-stone-800 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+        </div>
+
+        <div>
+          <label class="block font-grace text-xl text-stone-700 mb-1">Subtitle / Tagline</label>
+          <input id="new-book-subtitle" type="text" placeholder="late night playlists & favorite eras" class="w-full px-4 py-2 rounded-2xl bg-pink-50/60 font-grace text-xl text-stone-700 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+        </div>
+
+        <div>
+          <label class="block font-grace text-xl text-stone-700 mb-1.5">Cover Aesthetic Theme</label>
+          <div class="grid grid-cols-3 gap-2.5" id="cover-theme-selector">
+            <button type="button" data-theme="pink" class="theme-opt ring-2 ring-rose-400 bg-[#f9d0df] rounded-2xl p-2.5 text-center font-grace text-lg transition">🌸 Strawberry</button>
+            <button type="button" data-theme="matcha" class="theme-opt bg-[#dcecc3] rounded-2xl p-2.5 text-center font-grace text-lg transition">🍏 Matcha</button>
+            <button type="button" data-theme="lavender" class="theme-opt bg-[#e3d9f9] rounded-2xl p-2.5 text-center font-grace text-lg transition">🎀 Lilac</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 mt-7">
+        <button onclick="closeNewBookModal()" class="px-5 py-2 rounded-full font-grace text-xl text-stone-500 hover:bg-stone-100 transition">Cancel</button>
+        <button onclick="createNewBook()" class="px-6 py-2 rounded-full bg-rose-400 hover:bg-rose-500 text-white font-instrument text-2xl shadow-md transition">Create Book ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (No window.confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 bg-stone-900/45 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-[#fffefb] rounded-[32px] max-w-sm w-full p-7 shadow-2xl text-center animate-silky">
+      <div class="text-4xl mb-2">✂️</div>
+      <h3 id="confirm-title" class="font-instrument text-3xl text-stone-800 mb-1">Remove this item?</h3>
+      <p id="confirm-desc" class="font-grace text-xl text-stone-500 mb-6">This will remove it from your local scrapbook.</p>
+      <div class="flex justify-center gap-3">
+        <button onclick="closeConfirmModal()" class="px-5 py-2 rounded-full bg-stone-100 hover:bg-stone-200 font-grace text-xl text-stone-700 transition">Keep It</button>
+        <button id="confirm-action-btn" class="px-5 py-2 rounded-full bg-rose-400 hover:bg-rose-500 font-grace text-xl text-white shadow-sm transition">Yes, Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 1: OPENING SCRAPBOOK POSTER (WITH "MY PHOTO" & "ULT BIAS" SLOTS) -->
+  <!-- ===================================================================== -->
+  <section id="stage-cover" class="min-h-screen w-full flex items-center justify-center p-3 sm:p-7 relative">
+    <div id="cover-poster-root" class="max-w-4xl w-full bg-pink-poster rounded-[36px] shadow-[0_28px_70px_rgba(165,102,124,0.26)] relative p-5 sm:p-9 overflow-hidden animate-silky">
+      <!-- Rendered dynamically from appState.cover so every photo & text persists in IndexedDB -->
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 2: BOOKSHELF / LANDING PAGE (Ships, T-Pop, K-Pop + Custom Books)-->
+  <!-- ===================================================================== -->
+  <section id="stage-bookshelf" class="hidden min-h-screen w-full flex-col">
+    <!-- Frosted Glass Navigation Bar -->
+    <header class="w-full glass-bar sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="showStage('cover')" class="px-4 py-1.5 rounded-full bg-pink-100/80 hover:bg-pink-200/80 text-stone-700 font-grace text-xl transition flex items-center gap-1.5">
+            <span>🎀</span> Cover Poster
+          </button>
+          <h1 class="font-instrument text-3xl sm:text-4xl text-stone-800">
+            get to know <span class="italic text-rose-500">my artists</span>
+          </h1>
+        </div>
+
+        <!-- Portable JSON Backup Controls -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="exportBackupJSON()" class="px-4 py-1.5 rounded-full bg-[#eef6e1] hover:bg-[#e1efc9] text-stone-700 font-grace text-lg sm:text-xl flex items-center gap-1.5 shadow-2xs transition">
+            <span>💾</span> Export Backup
+          </button>
+          <button onclick="triggerImportJSON()" class="px-4 py-1.5 rounded-full bg-[#fdf0f4] hover:bg-[#fae0e8] text-stone-700 font-grace text-lg sm:text-xl flex items-center gap-1.5 shadow-2xs transition">
+            <span>📂</span> Import Backup
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Bookshelf Content -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1 animate-silky">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <div class="inline-block washi-tape washi-pink-dots px-6 py-1 mb-2.5 font-grace text-lg text-stone-700">
+          ✿ personal collection shelf ✿
+        </div>
+        <h2 class="font-instrument text-4xl sm:text-5xl text-stone-800 mb-2">Choose a Scrapbook</h2>
+        <p class="font-grace text-xl sm:text-2xl text-stone-500 leading-relaxed">
+          Every photo, sticker, and biodata card saves automatically inside your browser. Open any book to flip through your spreads!
+        </p>
+      </div>
+
+      <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 items-stretch">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 3: OPEN TWO-PAGE SPIRAL JOURNAL SPREAD + STICKER DRAWER         -->
+  <!-- ===================================================================== -->
+  <section id="stage-journal" class="hidden min-h-screen w-full flex-col pb-16 relative">
+    <!-- Frosted Glass Journal Toolbar -->
+    <header class="w-full glass-bar sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+        <!-- Left: Back to Bookshelf & Book Title -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="showStage('bookshelf')" class="px-3.5 py-1.5 rounded-full bg-stone-100/90 hover:bg-stone-200/90 text-stone-700 font-grace text-xl flex items-center gap-1 transition">
+            <span>←</span> Shelf
+          </button>
+          <span id="active-book-badge" class="font-instrument text-2xl sm:text-3xl text-stone-800">
+            Ships
+          </span>
+        </div>
+
+        <!-- Center: Spread Pagination Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 bg-[#f9f4ed]/90 px-3.5 py-1 rounded-full shadow-2xs">
+          <button id="btn-prev-spread" onclick="changeSpread(-1)" class="px-3 py-1 rounded-full hover:bg-white text-stone-700 font-grace text-xl disabled:opacity-35 transition">
+            ‹ Prev
+          </button>
+          <span id="spread-indicator" class="font-instrument text-xl sm:text-2xl text-stone-800 px-2">
+            Spread 1 of 1
+          </span>
+          <button id="btn-next-spread" onclick="changeSpread(1)" class="px-3 py-1 rounded-full hover:bg-white text-stone-700 font-grace text-xl disabled:opacity-35 transition">
+            Next ›
+          </button>
+          <button onclick="addNewSpread()" class="ml-1 px-3 py-1 rounded-full bg-[#dff0c4] hover:bg-[#d1e7ae] text-stone-800 font-grace text-lg sm:text-xl transition" title="Add a new two-page spread">
+            + New Spread
+          </button>
+        </div>
+
+        <!-- Right: Sticker Drawer Toggle + Edit Mode + Backup -->
+        <div class="flex items-center gap-2">
+          <button id="btn-sticker-drawer" onclick="toggleStickerDrawer()" class="px-4 py-1.5 rounded-full bg-[#fff1f6] hover:bg-[#ffe3ed] text-rose-600 font-grace text-xl shadow-2xs flex items-center gap-1.5 transition">
+            <span>🧸</span>
+            <span>Stickers</span>
+          </button>
+          <button id="btn-toggle-mode" onclick="toggleEditMode()" class="px-4 py-1.5 rounded-full bg-rose-400 hover:bg-rose-500 text-white font-grace text-xl shadow-sm flex items-center gap-1.5 transition">
+            <span id="mode-icon">✏️</span>
+            <span id="mode-label">Edit Page</span>
+          </button>
+          <button onclick="exportBackupJSON()" class="hidden sm:flex px-3.5 py-1.5 rounded-full bg-[#eef6e1] hover:bg-[#e1efc9] text-stone-700 font-grace text-lg items-center gap-1 transition" title="Export JSON Backup">
+            <span>💾</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Edit Mode Ribbon -->
+      <div id="edit-mode-ribbon" class="hidden bg-pink-50/90 px-4 py-1.5 text-center">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-3 text-lg font-grace text-stone-700">
+          <span>✨ <strong>Edit Mode Active:</strong> Click any photo to upload from your device, click any text to edit inline, or</span>
+          <button onclick="confirmDeleteCurrentSpread()" class="text-rose-500 underline hover:text-rose-700">Delete This Spread</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- FLOATING AESTHETIC STICKER & EMOJI DRAWER (Collapsible Glass Panel) -->
+    <!-- =================================================================== -->
+    <aside id="sticker-drawer" class="fixed right-4 bottom-4 sm:top-20 sm:bottom-auto z-40 w-[92vw] max-w-[360px] glass-drawer rounded-[30px] p-5 border border-white/90 hidden flex-col gap-3.5 animate-silky">
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🧸</span>
+          <div>
+            <h3 class="font-instrument text-2xl text-stone-800 leading-none">Sticker &amp; Trinket Drawer</h3>
+            <p class="font-grace text-base text-stone-500">Tap a sticker to place on page, then drag!</p>
+          </div>
+        </div>
+        <button onclick="toggleStickerDrawer(false)" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center text-sm transition">✕</button>
+      </div>
+
+      <!-- Target Page Selector Pill (Left Artist Page vs Right Partner Page) -->
+      <div class="flex items-center justify-between bg-[#f8f2eb] p-1 rounded-full">
+        <span class="font-grace text-base text-stone-500 pl-3">Place on:</span>
+        <div class="flex gap-1">
+          <button id="target-page-left" onclick="setStickerTargetPage('left')" class="px-3 py-1 rounded-full bg-white text-rose-500 font-grace text-base shadow-2xs transition">
+            Left Page (Artist)
+          </button>
+          <button id="target-page-right" onclick="setStickerTargetPage('right')" class="px-3 py-1 rounded-full text-stone-600 font-grace text-base transition">
+            Right Page (Partner)
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex gap-1.5 overflow-x-auto pb-1" id="sticker-category-tabs">
+        <button onclick="setStickerCategory('plushies')" data-cat="plushies" class="sticker-cat-btn px-3 py-1 rounded-full bg-rose-400 text-white font-grace text-base whitespace-nowrap transition">🧸 Plushies</button>
+        <button onclick="setStickerCategory('trinkets')" data-cat="trinkets" class="sticker-cat-btn px-3 py-1 rounded-full bg-white/80 text-stone-700 font-grace text-base whitespace-nowrap transition">🍎 Y2K Trinkets</button>
+        <button onclick="setStickerCategory('washi')" data-cat="washi" class="sticker-cat-btn px-3 py-1 rounded-full bg-white/80 text-stone-700 font-grace text-base whitespace-nowrap transition">🎀 Washi &amp; Ribbons</button>
+        <button onclick="setStickerCategory('kaomoji')" data-cat="kaomoji" class="sticker-cat-btn px-3 py-1 rounded-full bg-white/80 text-stone-700 font-grace text-base whitespace-nowrap transition">✨ Kaomoji &amp; Emojis</button>
+      </div>
+
+      <!-- Sticker Grid -->
+      <div id="sticker-drawer-grid" class="grid grid-cols-3 gap-2.5 max-h-[260px] overflow-y-auto p-1">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Selected Sticker Quick Transform Controls (Shown when a placed sticker is clicked) -->
+      <div id="selected-sticker-controls" class="hidden bg-pink-50/90 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+        <span class="font-grace text-base text-rose-600 pl-1">Selected Sticker:</span>
+        <div class="flex items-center gap-1.5">
+          <button onclick="transformSelectedSticker('scale', -0.15)" class="w-7 h-7 rounded-full bg-white hover:bg-stone-50 text-stone-700 font-bold shadow-2xs" title="Shrink">−</button>
+          <button onclick="transformSelectedSticker('scale', 0.15)" class="w-7 h-7 rounded-full bg-white hover:bg-stone-50 text-stone-700 font-bold shadow-2xs" title="Enlarge">+</button>
+          <button onclick="transformSelectedSticker('rotate', -12)" class="w-7 h-7 rounded-full bg-white hover:bg-stone-50 text-stone-700 text-sm shadow-2xs" title="Rotate Left">↺</button>
+          <button onclick="transformSelectedSticker('rotate', 12)" class="w-7 h-7 rounded-full bg-white hover:bg-stone-50 text-stone-700 text-sm shadow-2xs" title="Rotate Right">↻</button>
+          <button onclick="deleteSelectedSticker()" class="px-2.5 h-7 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-grace text-sm shadow-2xs" title="Delete Sticker">Trash</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Open Spiral Notebook Container (Smooth Rounded Aesthetic) -->
+    <main class="max-w-[1380px] w-full mx-auto px-2.5 sm:px-6 pt-5 sm:pt-7 flex-1" onclick="deselectSticker(event)">
+      <!-- Soft Warm Rose-Taupe Hardcover Backing -->
+      <div id="notebook-board" class="bg-gradient-to-br from-[#a85858] via-[#96494b] to-[#843d41] p-2.5 sm:p-4 rounded-[36px] shadow-[0_26px_65px_rgba(92,54,60,0.25)] relative">
+        
+        <!-- Two-Page Spread Wrapper -->
+        <div id="spread-container" class="animate-silky flex flex-col lg:flex-row items-stretch relative">
+          
+          <!-- LEFT PAGE: MAIN ARTIST (Artist A) -->
+          <article id="page-left" class="flex-1 bg-[#fffefb] rounded-t-[28px] lg:rounded-l-[28px] lg:rounded-tr-none p-4 sm:p-6 shadow-inner relative overflow-hidden">
+            <!-- Rendered by JS -->
+          </article>
+
+          <!-- CENTER REALISTIC METALLIC SPIRAL RINGS -->
+          <div class="hidden lg:flex spiral-spine bg-gradient-to-r from-stone-200/65 via-stone-300/55 to-stone-200/65 py-7" aria-hidden="true">
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+            <div class="spiral-ring"><span class="spiral-hole"></span><span class="spiral-wire"></span><span class="spiral-wire-bottom"></span><span class="spiral-hole"></span></div>
+          </div>
+
+          <!-- MOBILE/TABLET HORIZONTAL SPIRAL DIVIDER -->
+          <div class="flex lg:hidden items-center justify-evenly py-2.5 bg-stone-200/75" aria-hidden="true">
+            <span class="w-3 h-6 rounded-full bg-gradient-to-b from-stone-200 to-stone-500 shadow-xs"></span>
+            <span class="w-3 h-6 rounded-full bg-gradient-to-b from-stone-200 to-stone-500 shadow-xs"></span>
+            <span class="w-3 h-6 rounded-full bg-gradient-to-b from-stone-200 to-stone-500 shadow-xs"></span>
+            <span class="w-3 h-6 rounded-full bg-gradient-to-b from-stone-200 to-stone-500 shadow-xs"></span>
+            <span class="w-3 h-6 rounded-full bg-gradient-to-b from-stone-200 to-stone-500 shadow-xs"></span>
+            <span class="w-3 h-6 rounded-full bg-gradient-to-b from-stone-200 to-stone-500 shadow-xs"></span>
+            <span class="w-3 h-6 rounded-full bg-gradient-to-b from-stone-200 to-stone-500 shadow-xs"></span>
+          </div>
+
+          <!-- RIGHT PAGE: PARTNER / BAND MEMBER (Artist B) -->
+          <article id="page-right" class="flex-1 bg-[#fffefb] rounded-b-[28px] lg:rounded-r-[28px] lg:rounded-bl-none p-4 sm:p-6 shadow-inner relative overflow-hidden">
+            <!-- Rendered by JS -->
+          </article>
+
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC: INDEXEDDB, POSTER COVER, STICKER DRAWER & SPREADS   -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. INDEXEDDB PERSISTENCE LAYER (Zero Supabase, High Storage Quota)
+     * =========================================================================
+     */
+    const DB_NAME = 'GetToKnowMyArtists_SmoothDB_v2';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'journal_state';
+    const STATE_KEY = 'root_archive';
+
+    let dbInstance = null;
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (dbInstance) return resolve(dbInstance);
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        request.onsuccess = (event) => {
+          dbInstance = event.target.result;
+          resolve(dbInstance);
+        };
+        request.onerror = (event) => reject(event.target.error);
+      });
+    }
+
+    async function loadArchiveFromDB() {
+      try {
+        const db = await openDatabase();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.get(STATE_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (err) {
+        console.error('Failed to read IndexedDB:', err);
+        return null;
+      }
+    }
+
+    let saveTimeout = null;
+    function scheduleSave(showToastIndicator = false) {
+      if (saveTimeout) clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(async () => {
+        try {
+          const db = await openDatabase();
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          store.put(appState, STATE_KEY);
+          tx.oncomplete = () => {
+            if (showToastIndicator) {
+              showToast('Saved to your journal!', '🍓');
+            }
+          };
+        } catch (err) {
+          console.error('Save failed:', err);
+          showToast('Storage full — export a JSON backup!', '⚠️');
+        }
+      }, 220);
+    }
+
+    /**
+     * =========================================================================
+     * 2. AUTOMATIC IMAGE COMPRESSION PIPELINE
+     * =========================================================================
+     */
+    function compressImageFile(file, maxDimension = 1000, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDimension || height > maxDimension) {
+              if (width > height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 3. AESTHETIC PLACEHOLDER ART & CURATED STICKER DRAWER CATALOG
+     * =========================================================================
+     */
+    function makeSmoothPlaceholderSVG(title, subtitle, emoji, bgHex, accentHex) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="420" height="450" viewBox="0 0 420 450">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="${bgHex}" stop-opacity="1"/>
+            </radialGradient>
+          </defs>
+          <rect width="420" height="450" fill="url(#glow)"/>
+          <circle cx="210" cy="185" r="88" fill="#ffffff" fill-opacity="0.82"/>
+          <text x="210" y="210" font-size="72" text-anchor="middle">${emoji}</text>
+          <rect x="60" y="305" width="300" height="46" rx="23" fill="#ffffff" fill-opacity="0.92"/>
+          <text x="210" y="334" font-family="Georgia, serif" font-size="22" fill="#4a3b38" text-anchor="middle">${title}</text>
+          <text x="210" y="382" font-family="sans-serif" font-size="14" fill="${accentHex}" text-anchor="middle">${subtitle}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+    }
+
+    // Curated Sticker & Emoji Drawer Catalog (SVG + Emoji + Washi + Kaomoji)
+    const STICKER_CATALOG = {
+      plushies: [
+        {
+          id: 'plush-bear',
+          label: 'Cream Bear',
+          type: 'svg',
+          html: `<svg viewBox="0 0 80 80" class="w-16 h-16 sticker-diecut"><circle cx="22" cy="24" r="11" fill="#f5e6d3" stroke="#7c5c4c" stroke-width="3"/><circle cx="58" cy="24" r="11" fill="#f5e6d3" stroke="#7c5c4c" stroke-width="3"/><circle cx="22" cy="24" r="5" fill="#f7b7c8"/><circle cx="58" cy="24" r="5" fill="#f7b7c8"/><ellipse cx="40" cy="44" rx="26" ry="23" fill="#fff6eb" stroke="#7c5c4c" stroke-width="3"/><circle cx="31" cy="41" r="3" fill="#4a3b38"/><circle cx="49" cy="41" r="3" fill="#4a3b38"/><ellipse cx="40" cy="48" rx="6" ry="4.5" fill="#f7d3ba"/><circle cx="40" cy="46.5" r="2" fill="#4a3b38"/><circle cx="25" cy="47" r="3.5" fill="#f8a5bc" opacity="0.7"/><circle cx="55" cy="47" r="3.5" fill="#f8a5bc" opacity="0.7"/></svg>`
+        },
+        {
+          id: 'plush-choco-bear',
+          label: 'Choco Bear',
+          type: 'svg',
+          html: `<svg viewBox="0 0 80 80" class="w-16 h-16 sticker-diecut"><circle cx="22" cy="24" r="11" fill="#b98365" stroke="#5c3d2e" stroke-width="3"/><circle cx="58" cy="24" r="11" fill="#b98365" stroke="#5c3d2e" stroke-width="3"/><ellipse cx="40" cy="44" rx="26" ry="23" fill="#c99374" stroke="#5c3d2e" stroke-width="3"/><circle cx="31" cy="41" r="3" fill="#3a261d"/><circle cx="49" cy="41" r="3" fill="#3a261d"/><ellipse cx="40" cy="49" rx="7" ry="5" fill="#fff5e9"/><circle cx="40" cy="47" r="2.2" fill="#3a261d"/><path d="M36 52 Q40 55 44 52" stroke="#3a261d" stroke-width="2" fill="none"/></svg>`
+        },
+        {
+          id: 'plush-bunny',
+          label: 'Soft Bunny',
+          type: 'svg',
+          html: `<svg viewBox="0 0 80 80" class="w-16 h-16 sticker-diecut"><ellipse cx="29" cy="20" rx="7" ry="17" fill="#fff" stroke="#d989a3" stroke-width="3"/><ellipse cx="51" cy="20" rx="7" ry="17" fill="#fff" stroke="#d989a3" stroke-width="3"/><ellipse cx="29" cy="20" rx="3" ry="11" fill="#fbc5d6"/><ellipse cx="51" cy="20" rx="3" ry="11" fill="#fbc5d6"/><ellipse cx="40" cy="49" rx="24" ry="20" fill="#ffffff" stroke="#d989a3" stroke-width="3"/><circle cx="32" cy="47" r="2.8" fill="#4a3b38"/><circle cx="48" cy="47" r="2.8" fill="#4a3b38"/><path d="M37 52 L40 54 L43 52" stroke="#e47296" stroke-width="2.2" fill="none"/></svg>`
+        },
+        {
+          id: 'plush-strawberry-milk',
+          label: 'Berry Milk',
+          type: 'emoji',
+          html: `<span class="text-5xl sticker-diecut block">🍓</span>`
+        },
+        {
+          id: 'plush-angel',
+          label: 'Swan Wing',
+          type: 'emoji',
+          html: `<span class="text-5xl sticker-diecut block">🦢</span>`
+        },
+        {
+          id: 'plush-ribbon-heart',
+          label: 'Ribbon Heart',
+          type: 'emoji',
+          html: `<span class="text-5xl sticker-diecut block">💝</span>`
+        }
+      ],
+      trinkets: [
+        {
+          id: 'trinket-glasses',
+          label: 'Red Glasses',
+          type: 'svg',
+          html: `<svg viewBox="0 0 120 48" class="w-24 h-10 sticker-diecut"><path d="M8 20 C8 10, 50 9, 53 20 C55 30, 47 41, 30 41 C13 41, 8 31, 8 20 Z" fill="rgba(255,255,255,0.45)" stroke="#cf2e44" stroke-width="4.5"/><path d="M67 20 C70 9, 112 10, 112 20 C112 31, 107 41, 90 41 C73 41, 65 30, 67 20 Z" fill="rgba(255,255,255,0.45)" stroke="#cf2e44" stroke-width="4.5"/><path d="M52 18 Q60 13 68 18" stroke="#cf2e44" stroke-width="4.5" fill="none"/></svg>`
+        },
+        {
+          id: 'trinket-apple',
+          label: 'Green Apple',
+          type: 'emoji',
+          html: `<span class="text-5xl sticker-diecut block">🍏</span>`
+        },
+        {
+          id: 'trinket-red-apple',
+          label: 'Red Apple',
+          type: 'emoji',
+          html: `<span class="text-5xl sticker-diecut block">🍎</span>`
+        },
+        {
+          id: 'trinket-clover',
+          label: 'Lucky Clover',
+          type: 'emoji',
+          html: `<span class="text-5xl sticker-diecut block">🍀</span>`
+        },
+        {
+          id: 'trinket-digicam',
+          label: 'Digicam',
+          type: 'emoji',
+          html: `<span class="text-5xl sticker-diecut block">📷</span>`
+        },
+        {
+          id: 'trinket-headphones',
+          label: 'Headphones',
+          type: 'emoji',
+          html: `<span class="text-5xl sticker-diecut block">🎧</span>`
+        }
+      ],
+      washi: [
+        {
+          id: 'washi-matcha-strip',
+          label: 'Matcha Tape',
+          type: 'washi',
+          html: `<div class="washi-tape washi-matcha-plaid w-24 h-6 rounded-md"></div>`
+        },
+        {
+          id: 'washi-pink-strip',
+          label: 'Pink Dots Tape',
+          type: 'washi',
+          html: `<div class="washi-tape washi-pink-dots w-24 h-6 rounded-md"></div>`
+        },
+        {
+          id: 'washi-cream-strip',
+          label: 'Cream Stripe',
+          type: 'washi',
+          html: `<div class="washi-tape washi-cream-stripe w-24 h-6 rounded-md"></div>`
+        },
+        {
+          id: 'washi-club-ticket',
+          label: 'Love Ticket',
+          type: 'badge',
+          html: `<div class="sticker-diecut bg-[#fffdf7] px-3 py-1 rounded-xl font-grace text-sm text-rose-500 border border-pink-200 whitespace-nowrap">★ CLUB LOVE ★</div>`
+        },
+        {
+          id: 'washi-pookie-tag',
+          label: 'Cutie Tag',
+          type: 'badge',
+          html: `<div class="sticker-diecut bg-[#fde7ef] px-3 py-1 rounded-full font-instrument italic text-lg text-stone-800 whitespace-nowrap">my cutie patootie ♡</div>`
+        },
+        {
+          id: 'washi-star-pin',
+          label: 'Pastel Star',
+          type: 'svg',
+          html: `<svg viewBox="0 0 60 60" class="w-14 h-14 sticker-diecut"><polygon points="30,4 37,21 56,22 41,34 46,52 30,42 14,52 19,34 4,22 23,21" fill="#fff4c4" stroke="#f0c96b" stroke-width="2.5"/></svg>`
+        }
+      ],
+      kaomoji: [
+        {
+          id: 'kao-1',
+          label: 'Happy Blush',
+          type: 'kaomoji',
+          html: `<div class="sticker-diecut bg-white/95 px-3 py-1 rounded-full font-sans text-xs font-semibold text-stone-700 whitespace-nowrap">(˶˃ ᵕ ˂˶) .ᐟ.ᐟ</div>`
+        },
+        {
+          id: 'kao-2',
+          label: 'Swan Sparkle',
+          type: 'kaomoji',
+          html: `<div class="sticker-diecut bg-[#fff3f7] px-3 py-1 rounded-full font-sans text-xs font-semibold text-rose-500 whitespace-nowrap">♡₊˚ 🦢・₊✧</div>`
+        },
+        {
+          id: 'kao-3',
+          label: 'Music Vibes',
+          type: 'kaomoji',
+          html: `<div class="sticker-diecut bg-[#f1f8e6] px-3 py-1 rounded-full font-sans text-xs font-semibold text-[#648238] whitespace-nowrap">★🎸🎧⋆｡°</div>`
+        },
+        {
+          id: 'kao-4',
+          label: 'Shy Hug',
+          type: 'kaomoji',
+          html: `<div class="sticker-diecut bg-white/95 px-3 py-1 rounded-full font-sans text-xs font-semibold text-stone-700 whitespace-nowrap">(*/ω＼*) ♡</div>`
+        },
+        {
+          id: 'kao-5',
+          label: 'Sparkles',
+          type: 'emoji',
+          html: `<span class="text-4xl sticker-diecut block">✨</span>`
+        },
+        {
+          id: 'kao-6',
+          label: 'Bow Ribbon',
+          type: 'emoji',
+          html: `<span class="text-4xl sticker-diecut block">🎀</span>`
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 4. DEFAULT SEED ARCHIVE (Cover with "Me" & "Ult Bias" + Books)
+     * =========================================================================
+     */
+    function createArtistProfile(overrides = {}) {
+      return {
+        roleBadge: overrides.roleBadge || 'MAIN ARTIST',
+        heroPhoto: overrides.heroPhoto || makeSmoothPlaceholderSVG('Upload Artist Photo', 'click in Edit Mode', '📸', '#fdeaf1', '#d97a98'),
+        heroCaption: overrides.heroCaption || 'my cutie patootie ♡',
+        frameStyle: overrides.frameStyle || 'digicam',
+        data: {
+          name: overrides.name || 'Artist Name',
+          nickname: overrides.nickname || 'Nickname',
+          dob: overrides.dob || '09 / 19',
+          pronouns: overrides.pronouns || 'HE / THEY',
+          signature: overrides.signature || 'Artist Sig'
+        },
+        discoveryNote: overrides.discoveryNote || 'Everything felt brighter the day I discovered their music and comfort clips. Their laugh instantly heals a long day...',
+        worksList: overrides.worksList || [
+          'Debut Era / Iconic Series',
+          'Favorite Late-Night Track',
+          'Comfort Variety / Live Clip'
+        ],
+        photodumps: overrides.photodumps || [
+          {
+            id: 'pd-' + Math.random().toString(36).slice(2, 8),
+            src: makeSmoothPlaceholderSVG('Photodump 01', 'tap to upload', '🧸', '#f3f9e8', '#8eb05e'),
+            caption: 'mirror selfie'
+          },
+          {
+            id: 'pd-' + Math.random().toString(36).slice(2, 8),
+            src: makeSmoothPlaceholderSVG('Photodump 02', 'tap to upload', '🍏', '#fff5e4', '#d99e4e'),
+            caption: 'behind the scenes'
+          }
+        ],
+        placedStickers: overrides.placedStickers || []
+      };
+    }
+
+    function createDefaultArchive() {
+      return {
+        cover: {
+          eyebrow: "what's with",
+          scriptTitle: 'my ult archive?',
+          myPhoto: makeSmoothPlaceholderSVG('Me / My Selfie', 'click to upload your photo', '🎀', '#fff3f7', '#d86c8c'),
+          myTag: 'me & my diary ♡',
+          ultBiasPhoto: makeSmoothPlaceholderSVG('My Ult Bias', 'click to upload ult bias', '🎧', '#f2f9e7', '#7fa14e'),
+          charmPhoto: makeSmoothPlaceholderSVG('Duo / Candid', 'apple charm photo', '🍎', '#fff6e8', '#d99648'),
+          rosettePhoto: makeSmoothPlaceholderSVG('Fav Era', 'rosette badge', '✨', '#eef7fc', '#5c9eb8'),
+          idCard: {
+            name: 'ME × MY ULT BIAS',
+            nickname: 'SOULMATE ARCHIVE',
+            dob: '09 / 19',
+            pronouns: 'FOREVER STAN',
+            signature: 'Trinket Club'
+          }
+        },
+        books: [
+          {
+            id: 'book-ships',
+            title: 'Ships',
+            subtitle: 'comfort duos & favorite chemistry',
+            theme: 'pink',
+            badgeEmoji: '💌',
+            spreads: [
+              {
+                id: 'spread-ships-1',
+                leftArtist: createArtistProfile({
+                  roleBadge: 'PARTNER A · SUNSHINE',
+                  heroPhoto: makeSmoothPlaceholderSVG('Artist A — Main Photo', 'click Edit Page to upload', '🎧', '#fde8ef', '#d97a98'),
+                  heroCaption: 'mi mundo gira en torno a ti',
+                  frameStyle: 'digicam',
+                  name: 'SOL',
+                  nickname: 'SOELLE HALF',
+                  dob: '09 / 19',
+                  pronouns: 'HE / THEY',
+                  signature: 'Sol',
+                  discoveryNote: 'First saw their backstage interaction and immediately fell down a 3am compilation rabbit hole. The way they always look out for each other is pure magic.',
+                  worksList: [
+                    'First Co-Star Drama (Ep. 4)',
+                    'Acoustic Duet Cover — Rainy Day',
+                    'Fanmeet Polaroid Moment'
+                  ],
+                  photodumps: [
+                    { id: 's1a', src: makeSmoothPlaceholderSVG('Coffee Run', 'photodump 01', '🧸', '#f3f9e8', '#8eb05e'), caption: 'iced matcha' },
+                    { id: 's1b', src: makeSmoothPlaceholderSVG('Stage Cam', 'photodump 02', '🍓', '#fde8ef', '#d97a98'), caption: 'encore' }
+                  ],
+                  placedStickers: [
+                    { uid: 'st-init-1', catalogId: 'plush-bear', x: 6, y: 74, scale: 0.9, rotate: -6 },
+                    { uid: 'st-init-2', catalogId: 'trinket-apple', x: 84, y: 12, scale: 0.85, rotate: 8 }
+                  ]
+                }),
+                rightArtist: createArtistProfile({
+                  roleBadge: 'PARTNER B · MOONLIGHT',
+                  heroPhoto: makeSmoothPlaceholderSVG('Partner B — Main Photo', 'click Edit Page to upload', '📷', '#eef6e1', '#8eb05e'),
+                  heroCaption: 'siempre pintas de color verde y rosa',
+                  frameStyle: 'scallop',
+                  name: 'NOELLE',
+                  nickname: 'NOEL',
+                  dob: '11 / 04',
+                  pronouns: 'HE / HIM',
+                  signature: 'Noelle',
+                  discoveryNote: 'Soft-spoken, thoughtful, and effortlessly funny whenever paired together. Their shared playlist recommendations never miss.',
+                  worksList: [
+                    'Midnight Radio Guesting',
+                    'OST Track — Velvet Skies',
+                    'Photobook Behind Film'
+                  ],
+                  photodumps: [
+                    { id: 's1c', src: makeSmoothPlaceholderSVG('Glasses Selfie', 'photodump 01', '👓', '#fff6e5', '#d99e4e'), caption: 'studio day' },
+                    { id: 's1d', src: makeSmoothPlaceholderSVG('Clover Charm', 'photodump 02', '🍀', '#eef6e1', '#8eb05e'), caption: 'lucky day' }
+                  ],
+                  placedStickers: [
+                    { uid: 'st-init-3', catalogId: 'trinket-clover', x: 82, y: 78, scale: 0.9, rotate: -5 }
+                  ]
+                })
+              }
+            ]
+          },
+          {
+            id: 'book-tpop',
+            title: 'T-Pop',
+            subtitle: 'bangkok beats, visual kings & queens',
+            theme: 'matcha',
+            badgeEmoji: '🍏',
+            spreads: [
+              {
+                id: 'spread-tpop-1',
+                leftArtist: createArtistProfile({
+                  roleBadge: 'MAIN VOCAL & CENTER',
+                  heroPhoto: makeSmoothPlaceholderSVG('T-Pop Fave A', 'click Edit Page to upload', '🎤', '#eef6e1', '#8eb05e'),
+                  heroCaption: 'golden stage aura ✨',
+                  frameStyle: 'digicam',
+                  name: 'T-POP ARTIST A',
+                  nickname: 'SUNBEAM',
+                  dob: '03 / 14',
+                  pronouns: 'HE / HIM',
+                  signature: 'T-Artist A',
+                  discoveryNote: 'Discovered through a viral dance practice clip! Their live vocals and warm fan interactions made me an instant stan.',
+                  worksList: [
+                    'Debut Single — Sweet Melancholy',
+                    'T-Pop Stage Live Performance',
+                    'Summer Festival Vlog'
+                  ],
+                  photodumps: [
+                    { id: 'tp1', src: makeSmoothPlaceholderSVG('Rehearsal', 'photodump 01', '🍏', '#eef6e1', '#8eb05e'), caption: 'soundcheck' },
+                    { id: 'tp2', src: makeSmoothPlaceholderSVG('Bangkok Sunset', 'photodump 02', '🌅', '#fde8ef', '#d97a98'), caption: 'tour diary' }
+                  ],
+                  placedStickers: []
+                }),
+                rightArtist: createArtistProfile({
+                  roleBadge: 'BANDMATE · MAIN DANCER',
+                  heroPhoto: makeSmoothPlaceholderSVG('Band Member B', 'click Edit Page to upload', '🎸', '#fde8ef', '#d97a98'),
+                  heroCaption: 'chaotic bestie energy ♡',
+                  frameStyle: 'scallop',
+                  name: 'BANDMATE B',
+                  nickname: 'MOCHI',
+                  dob: '07 / 22',
+                  pronouns: 'HE / HIM',
+                  signature: 'Bandmate B',
+                  discoveryNote: 'The duo choreography between these two is unmatched. Always bringing sunshine and laughter to every variety episode.',
+                  worksList: [
+                    'Sub-Unit Dance Break',
+                    'Acoustic Busking Session',
+                    'Birthday Live Stream'
+                  ],
+                  photodumps: [
+                    { id: 'tp3', src: makeSmoothPlaceholderSVG('Mirror Pic', 'photodump 01', '🧸', '#fff5e4', '#d99e4e'), caption: 'fitting room' },
+                    { id: 'tp4', src: makeSmoothPlaceholderSVG('Polaroid', 'photodump 02', '🎞️', '#fde8ef', '#d97a98'), caption: 'after show' }
+                  ],
+                  placedStickers: []
+                })
+              }
+            ]
+          },
+          {
+            id: 'book-kpop',
+            title: 'K-Pop',
+            subtitle: 'photocards, eras & comfort idols',
+            theme: 'lavender',
+            badgeEmoji: '🧸',
+            spreads: [
+              {
+                id: 'spread-kpop-1',
+                leftArtist: createArtistProfile({
+                  roleBadge: 'LEADER · BIAS #1',
+                  heroPhoto: makeSmoothPlaceholderSVG('K-Pop Bias A', 'click Edit Page to upload', '🐰', '#f1ebfc', '#9b7fd1'),
+                  heroCaption: 'my comfort idol 24/7',
+                  frameStyle: 'digicam',
+                  name: 'BIAS MEMBER A',
+                  nickname: 'BUNNY LEADER',
+                  dob: '12 / 05',
+                  pronouns: 'HE / HIM',
+                  signature: 'Bias A',
+                  discoveryNote: 'Their music saved me during my busiest months. Every fancam, soft smile, and late-night live feels like a warm hug.',
+                  worksList: [
+                    'Mini Album — Dream Chapter',
+                    'Legendary Intro Stage',
+                    'Self-Composed B-Side Track'
+                  ],
+                  photodumps: [
+                    { id: 'kp1', src: makeSmoothPlaceholderSVG('Photocard Pose', 'photodump 01', '🧸', '#fde8ef', '#d97a98'), caption: 'music show' },
+                    { id: 'kp2', src: makeSmoothPlaceholderSVG('Airport Fit', 'photodump 02', '🎧', '#eef6e1', '#8eb05e'), caption: 'cozy knit' }
+                  ],
+                  placedStickers: []
+                }),
+                rightArtist: createArtistProfile({
+                  roleBadge: 'DUO PARTNER · MAKNAE LINE',
+                  heroPhoto: makeSmoothPlaceholderSVG('Bandmate B', 'click Edit Page to upload', '🦊', '#fde8ef', '#d97a98'),
+                  heroCaption: 'cutest duo chemistry!',
+                  frameStyle: 'scallop',
+                  name: 'BAND MEMBER B',
+                  nickname: 'FOXIE',
+                  dob: '02 / 05',
+                  pronouns: 'HE / HIM',
+                  signature: 'Member B',
+                  discoveryNote: 'Their bickering and endless support for each other is peak comedy and comfort. Forever collecting their unit photocards!',
+                  worksList: [
+                    'Unit Song — Thursday Child',
+                    'Variety Show Camping Ep.',
+                    'World Tour Encore Ment'
+                  ],
+                  photodumps: [
+                    { id: 'kp3', src: makeSmoothPlaceholderSVG('Digicam Shot', 'photodump 01', '📷', '#fff5e4', '#d99e4e'), caption: 'backstage' },
+                    { id: 'kp4', src: makeSmoothPlaceholderSVG('Sticker Sheet', 'photodump 02', '🍓', '#f1ebfc', '#9b7fd1'), caption: 'fanmeeting' }
+                  ],
+                  placedStickers: []
+                })
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 5. APPLICATION STATE & STAGE NAVIGATION
+     * =========================================================================
+     */
+    let appState = null;
+    let currentStage = 'cover';
+    let activeBookId = null;
+    let activeSpreadIndex = 0;
+    let isEditMode = false;
+    let selectedNewBookTheme = 'pink';
+    let pendingUploadCallback = null;
+    let pendingConfirmCallback = null;
+
+    // Sticker Drawer State
+    let isStickerDrawerOpen = false;
+    let activeStickerCategory = 'plushies';
+    let stickerTargetPage = 'left'; // 'left' | 'right'
+    let selectedStickerRef = null; // { side: 'left'|'right', uid: string }
+
+    function showStage(stageName) {
+      currentStage = stageName;
+      document.getElementById('stage-cover').classList.toggle('hidden', stageName !== 'cover');
+      document.getElementById('stage-bookshelf').classList.toggle('hidden', stageName !== 'bookshelf');
+      document.getElementById('stage-bookshelf').classList.toggle('flex', stageName === 'bookshelf');
+      document.getElementById('stage-journal').classList.toggle('hidden', stageName !== 'journal');
+      document.getElementById('stage-journal').classList.toggle('flex', stageName === 'journal');
+
+      if (stageName !== 'journal') {
+        toggleStickerDrawer(false);
+      }
+
+      if (stageName === 'cover') {
+        renderCoverPoster();
+      } else if (stageName === 'bookshelf') {
+        renderBookshelf();
+      } else if (stageName === 'journal') {
+        renderJournalSpread();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function enterBookshelf() {
+      showStage('bookshelf');
+    }
+
+    function openBook(bookId) {
+      activeBookId = bookId;
+      activeSpreadIndex = 0;
+      isEditMode = false;
+      selectedStickerRef = null;
+      updateEditModeUI();
+      showStage('journal');
+    }
+
+    /**
+     * =========================================================================
+     * 6. STAGE 1: OPENING SCRAPBOOK POSTER (ME & ULT BIAS PHOTO SLOTS)
+     * =========================================================================
+     */
+    function renderCoverPoster() {
+      const root = document.getElementById('cover-poster-root');
+      if (!root || !appState) return;
+      const c = appState.cover;
+
+      root.innerHTML = `
+        <!-- Left Soft Spiral Lined Paper Edge (Inspired by Poster 2) -->
+        <div class="hidden sm:flex flex-col justify-between py-7 px-2.5 absolute left-0 top-0 bottom-0 w-10 bg-[#eef5e4]/90 shadow-inner">
+          <span class="w-4 h-4 rounded-full bg-stone-400/40 mx-auto"></span>
+          <span class="w-4 h-4 rounded-full bg-stone-400/40 mx-auto"></span>
+          <span class="w-4 h-4 rounded-full bg-stone-400/40 mx-auto"></span>
+          <span class="w-4 h-4 rounded-full bg-stone-400/40 mx-auto"></span>
+          <span class="w-4 h-4 rounded-full bg-stone-400/40 mx-auto"></span>
+          <span class="w-4 h-4 rounded-full bg-stone-400/40 mx-auto"></span>
+          <span class="w-4 h-4 rounded-full bg-stone-400/40 mx-auto"></span>
+        </div>
+
+        <div class="sm:pl-9 relative">
+          <!-- TOP ROW: Poster Title ("what's with ...") + Top-Right "ME" Polaroid Ticket -->
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            
+            <!-- Title Collage -->
+            <div class="relative">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="sticker-diecut bg-[#cbe8f6] text-stone-700 font-grace text-lg px-3.5 py-0.5 rounded-full -rotate-2">
+                  ✿ tap any photo to upload yours
+                </span>
+                <span class="sticker-diecut bg-stone-900 text-white font-instrument italic text-lg px-3 py-0.5 rounded-xl rotate-2">
+                  Who's There?
+                </span>
+              </div>
+
+              <input
+                type="text"
+                value="${escapeAttr(c.eyebrow)}"
+                oninput="updateCoverField('eyebrow', this.value)"
+                class="cover-editable bg-transparent font-grace text-2xl sm:text-3xl text-stone-800 tracking-wide block max-w-xs"
+              />
+
+              <div class="relative inline-block mt-0.5">
+                <div class="bg-white/95 rounded-[26px] px-5 py-2 shadow-sm -rotate-2">
+                  <input
+                    type="text"
+                    value="${escapeAttr(c.scriptTitle)}"
+                    oninput="updateCoverField('scriptTitle', this.value)"
+                    class="cover-editable bg-transparent font-eagle text-3xl sm:text-5xl text-[#4da2bf] leading-tight w-full"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- SLOT 1: "MY PHOTO" — Top-Right "WELCOME TO CLUB LOVE" Polaroid Ticket -->
+            <div class="sticker-diecut bg-[#f8f5ec] rounded-[24px] p-3 shadow-md rotate-2 flex items-center gap-3.5 max-w-xs w-full sm:w-auto self-end md:self-auto">
+              <!-- Uploadable "Me" Photo -->
+              <div
+                onclick="triggerCoverImageUpload('myPhoto')"
+                class="w-24 h-28 rounded-2xl overflow-hidden bg-pink-50 cursor-pointer relative group shrink-0 shadow-inner"
+                title="Click to upload your own photo"
+              >
+                <img src="${c.myPhoto}" alt="My Photo" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white font-grace text-base transition">
+                  <span>📷 Me</span>
+                  <span class="text-xs">Upload</span>
+                </div>
+              </div>
+
+              <!-- Ticket Metadata -->
+              <div class="pr-1">
+                <div class="text-[10px] tracking-widest font-bold text-stone-700 uppercase">WELCOME TO CLUB LOVE®</div>
+                <div class="text-xs text-stone-400 tracking-widest">★★★★★★</div>
+                <input
+                  type="text"
+                  value="${escapeAttr(c.myTag)}"
+                  oninput="updateCoverField('myTag', this.value)"
+                  class="cover-editable bg-transparent font-grace text-lg text-rose-500 mt-1 w-32"
+                />
+                <div class="text-[11px] font-grace text-stone-500 mt-0.5">click photo to swap ♡</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MIDDLE ROW: "I ♥ ULTS" + Red Glasses SVG + Rosette Photo Badge -->
+          <div class="my-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <!-- I ♥ ULTS Sticker -->
+              <div class="sticker-diecut bg-white rounded-[22px] px-4 py-2 -rotate-3 text-center">
+                <div class="font-instrument text-3xl font-bold text-stone-900 leading-none flex items-center justify-center gap-1">
+                  <span>I</span><span class="text-pink-400 text-2xl">♥</span>
+                </div>
+                <div class="font-instrument text-2xl font-bold text-stone-900 leading-none">ULTS</div>
+              </div>
+
+              <!-- Smooth Red Retro Glasses SVG (Poster 2 Motif) -->
+              <svg class="w-44 sm:w-52 h-20 sticker-diecut rotate-1" viewBox="0 0 220 80" fill="none">
+                <path d="M12 32 C12 16, 88 14, 94 32 C98 48, 84 68, 52 68 C22 68, 12 50, 12 32 Z" fill="rgba(255,255,255,0.38)" stroke="#cf293e" stroke-width="7"/>
+                <path d="M126 32 C132 14, 208 16, 208 32 C208 50, 198 68, 168 68 C136 68, 122 48, 126 32 Z" fill="rgba(255,255,255,0.38)" stroke="#cf293e" stroke-width="7"/>
+                <path d="M93 29 Q110 22 127 29" stroke="#cf293e" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="28" cy="28" r="2.5" fill="#fff"/>
+                <circle cx="192" cy="28" r="2.5" fill="#fff"/>
+              </svg>
+            </div>
+
+            <!-- Scalloped Rosette Photo Badge (Poster 2 Right Side) -->
+            <div class="rosette-badge sticker-diecut rotate-3 mx-auto sm:mx-0">
+              <div
+                onclick="triggerCoverImageUpload('rosettePhoto')"
+                class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden bg-white cursor-pointer relative group"
+                title="Click to upload photo for rosette badge"
+              >
+                <img src="${c.rosettePhoto}" alt="Rosette Badge" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white font-grace text-sm transition">
+                  📷 Swap
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: "MY ULT BIAS" PERSONAL ID CARD + GLOSSY APPLE CHARM -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mt-2">
+            
+            <!-- SLOT 2: "MY ULT BIAS" — Personal ID Card (Left 8 cols) -->
+            <div class="md:col-span-8">
+              <div class="personal-id-card p-4 sm:p-5 relative -rotate-1">
+                <!-- Metallic Paperclip -->
+                <span class="absolute -top-4 left-5 text-3xl text-rose-500 select-none -rotate-12">📎</span>
+
+                <div class="flex flex-col sm:flex-row gap-4 items-center">
+                  <!-- Uploadable Ult Bias Polaroid -->
+                  <div
+                    onclick="triggerCoverImageUpload('ultBiasPhoto')"
+                    class="w-32 h-36 bg-white p-2 pb-5 rounded-[18px] shadow-md -rotate-2 shrink-0 cursor-pointer relative group flex flex-col justify-between"
+                    title="Click to upload your Ult Bias photo"
+                  >
+                    <div class="w-full h-24 rounded-xl overflow-hidden bg-pink-50 relative">
+                      <img src="${c.ultBiasPhoto}" alt="My Ult Bias" class="w-full h-full object-cover" />
+                      <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white font-grace text-base transition">
+                        <span>📷 Ult Bias</span>
+                        <span class="text-xs">Upload</span>
+                      </div>
+                    </div>
+                    <span class="font-grace text-center text-sm text-rose-500 leading-none">my ult bias ♡</span>
+                  </div>
+
+                  <!-- Editable ID Card Fields -->
+                  <div class="flex-1 w-full">
+                    <div class="font-instrument text-3xl text-rose-400 tracking-wide pb-1 mb-2 flex justify-between items-center">
+                      <span>PERSONAL ID</span>
+                      <span class="text-sm font-grace text-stone-400">ULT ARCHIVE</span>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-y-1.5 items-center text-base sm:text-lg font-grace">
+                      <span class="col-span-4 text-rose-400">NAME</span>
+                      <div class="col-span-8">
+                        <input type="text" value="${escapeAttr(c.idCard.name)}" oninput="updateCoverIdField('name', this.value)" class="cover-editable bg-transparent font-instrument text-xl font-bold text-stone-800 w-full" />
+                      </div>
+
+                      <span class="col-span-4 text-rose-400">NICKNAME</span>
+                      <div class="col-span-8">
+                        <input type="text" value="${escapeAttr(c.idCard.nickname)}" oninput="updateCoverIdField('nickname', this.value)" class="cover-editable bg-transparent font-grace text-xl text-stone-800 w-full" />
+                      </div>
+
+                      <span class="col-span-4 text-rose-400">DATE OF BIRTH</span>
+                      <div class="col-span-8">
+                        <input type="text" value="${escapeAttr(c.idCard.dob)}" oninput="updateCoverIdField('dob', this.value)" class="cover-editable bg-transparent font-grace text-xl text-stone-800 w-full" />
+                      </div>
+
+                      <span class="col-span-4 text-rose-400">PRONOUNS</span>
+                      <div class="col-span-8">
+                        <input type="text" value="${escapeAttr(c.idCard.pronouns)}" oninput="updateCoverIdField('pronouns', this.value)" class="cover-editable bg-transparent font-grace text-xl text-stone-800 w-full" />
+                      </div>
+                    </div>
+
+                    <div class="mt-2.5 pt-1.5 flex items-center justify-between">
+                      <input type="text" value="${escapeAttr(c.idCard.signature)}" oninput="updateCoverIdField('signature', this.value)" class="cover-editable bg-transparent font-signature text-3xl text-stone-800 max-w-[190px]" />
+                      <span class="text-xs font-grace text-rose-400 tracking-widest uppercase">SIGNATURE</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLOT 3: GLOSSY RED APPLE KEYCHAIN CHARM + ENTER BUTTON (Right 4 cols) -->
+            <div class="md:col-span-4 flex flex-col items-center justify-between gap-4">
+              <!-- Glossy Apple Keychain Charm (Poster 2 Bottom-Right) -->
+              <div class="relative">
+                <!-- Green Leaf on Apple -->
+                <div class="w-8 h-4 bg-[#7cb342] rounded-full -mb-2 ml-12 rotate-12 shadow-xs"></div>
+                <div class="apple-charm-frame sticker-diecut rotate-3">
+                  <div
+                    onclick="triggerCoverImageUpload('charmPhoto')"
+                    class="w-24 h-20 rounded-2xl overflow-hidden bg-white cursor-pointer relative group"
+                    title="Click to upload photo inside apple keychain"
+                  >
+                    <img src="${c.charmPhoto}" alt="Apple Keychain" class="w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white font-grace text-sm transition">
+                      📷 Swap
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Silky Enter Bookshelf Button -->
+              <button
+                onclick="enterBookshelf()"
+                class="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#fffefb] hover:bg-[#fff3f8] text-stone-900 rounded-full px-7 py-3.5 shadow-[0_14px_30px_rgba(140,76,96,0.24)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+              >
+                <span class="font-instrument text-2xl sm:text-3xl tracking-tight">Open Bookshelf</span>
+                <span class="text-xl group-hover:translate-x-1 transition-transform">📖✨</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      `;
+    }
+
+    function updateCoverField(field, value) {
+      appState.cover[field] = value;
+      scheduleSave(false);
+    }
+
+    function updateCoverIdField(field, value) {
+      appState.cover.idCard[field] = value;
+      scheduleSave(false);
+    }
+
+    function triggerCoverImageUpload(slotKey) {
+      pendingUploadCallback = async (file) => {
+        try {
+          showToast('Saving cover photo...', '🎀');
+          const compressed = await compressImageFile(file, 900, 0.86);
+          appState.cover[slotKey] = compressed;
+          scheduleSave(true);
+          renderCoverPoster();
+        } catch (err) {
+          console.error('Cover upload failed:', err);
+          showToast('Could not read that image', '⚠️');
+        }
+      };
+      const input = document.getElementById('global-image-input');
+      input.value = '';
+      input.click();
+    }
+
+    /**
+     * =========================================================================
+     * 7. STAGE 2: BOOKSHELF RENDERING & NEW BOOK MODAL
+     * =========================================================================
+     */
+    function getBookThemeStyles(theme) {
+      switch (theme) {
+        case 'matcha':
+          return {
+            coverBg: 'bg-gradient-to-br from-[#e2f0cb] via-[#d2e6b2] to-[#bfd996]',
+            spineBg: 'bg-[#94b269]',
+            tapeClass: 'washi-pink-dots'
+          };
+        case 'lavender':
+          return {
+            coverBg: 'bg-gradient-to-br from-[#ebe3fc] via-[#dcd0f7] to-[#cbb9f0]',
+            spineBg: 'bg-[#967ec7]',
+            tapeClass: 'washi-cream-stripe'
+          };
+        case 'pink':
+        default:
+          return {
+            coverBg: 'bg-gradient-to-br from-[#fcdbe7] via-[#f7c4d7] to-[#f0a9c3]',
+            spineBg: 'bg-[#d47696]',
+            tapeClass: 'washi-matcha-plaid'
+          };
+      }
+    }
+
+    function renderBookshelf() {
+      const grid = document.getElementById('books-grid');
+      if (!grid || !appState) return;
+
+      const bookCardsHtml = appState.books.map((book) => {
+        const styles = getBookThemeStyles(book.theme);
+        const spreadCount = book.spreads.length;
+        return `
+          <div onclick="openBook('${book.id}')" class="book-cover-card cursor-pointer relative rounded-r-[30px] rounded-l-2xl ${styles.coverBg} p-5 pl-8 flex flex-col justify-between min-h-[295px] group">
+            <!-- Smooth Rounded Book Spine -->
+            <div class="absolute left-0 top-0 bottom-0 w-5 ${styles.spineBg} rounded-l-2xl flex flex-col justify-evenly items-center py-5 opacity-90">
+              <span class="w-2 h-[1.5px] bg-white/60 rounded-full"></span>
+              <span class="w-2 h-[1.5px] bg-white/60 rounded-full"></span>
+              <span class="w-2 h-[1.5px] bg-white/60 rounded-full"></span>
+            </div>
+
+            <!-- Top Washi Tape -->
+            <div class="washi-tape ${styles.tapeClass} w-24 h-5 mx-auto -mt-7 mb-2"></div>
+
+            <!-- Badge & Delete Button -->
+            <div class="flex items-start justify-between">
+              <span class="sticker-diecut w-12 h-12 rounded-2xl bg-white/95 flex items-center justify-center text-2xl">
+                ${book.badgeEmoji || '📖'}
+              </span>
+              ${appState.books.length > 1 ? `
+                <button onclick="event.stopPropagation(); confirmDeleteBook('${book.id}')" class="opacity-0 group-hover:opacity-100 w-7 h-7 rounded-full bg-white/85 hover:bg-rose-400 hover:text-white text-stone-500 text-xs flex items-center justify-center transition" title="Delete Book">
+                  ✕
+                </button>
+              ` : ''}
+            </div>
+
+            <!-- Title Label Card -->
+            <div class="my-4 bg-[#fffefb]/95 rounded-[22px] p-4 shadow-2xs text-center">
+              <h3 class="font-instrument text-3xl sm:text-4xl text-stone-800 leading-tight break-words">${escapeHtml(book.title)}</h3>
+              <p class="font-grace text-lg sm:text-xl text-stone-500 mt-1 line-clamp-2">${escapeHtml(book.subtitle || 'personal scrapbook')}</p>
+            </div>
+
+            <!-- Footer -->
+            <div class="flex items-center justify-between text-stone-700 font-grace text-xl">
+              <span class="bg-white/80 px-3.5 py-0.5 rounded-full text-lg">${spreadCount} ${spreadCount === 1 ? 'spread' : 'spreads'}</span>
+              <span class="group-hover:translate-x-1 transition-transform">Open →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const addCardHtml = `
+        <button onclick="openNewBookModal()" class="book-cover-card cursor-pointer rounded-[30px] bg-[#fffefb]/85 hover:bg-[#fffefb] p-6 min-h-[295px] flex flex-col items-center justify-center text-center gap-3 group">
+          <div class="w-16 h-16 rounded-full bg-pink-100/80 group-hover:bg-pink-200/80 flex items-center justify-center text-3xl text-rose-500 transition">
+            +
+          </div>
+          <span class="font-instrument text-3xl text-stone-800">Add New Book</span>
+          <span class="font-grace text-xl text-stone-500 max-w-[210px]">Create a custom journal for any group, ship, or era</span>
+        </button>
+      `;
+
+      grid.innerHTML = bookCardsHtml + addCardHtml;
+    }
+
+    function openNewBookModal() {
+      document.getElementById('new-book-title').value = '';
+      document.getElementById('new-book-subtitle').value = '';
+      document.getElementById('new-book-modal').classList.remove('hidden');
+      document.getElementById('new-book-modal').classList.add('flex');
+    }
+
+    function closeNewBookModal() {
+      document.getElementById('new-book-modal').classList.add('hidden');
+      document.getElementById('new-book-modal').classList.remove('flex');
+    }
+
+    document.querySelectorAll('.theme-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.theme-opt').forEach((b) => b.classList.remove('ring-2', 'ring-rose-400'));
+        btn.classList.add('ring-2', 'ring-rose-400');
+        selectedNewBookTheme = btn.getAttribute('data-theme');
+      });
+    });
+
+    function createNewBook() {
+      const titleInput = document.getElementById('new-book-title').value.trim();
+      const subtitleInput = document.getElementById('new-book-subtitle').value.trim();
+      const title = titleInput || 'New Scrapbook';
+      const emojiMap = { pink: '🍓', matcha: '🍏', lavender: '🎀' };
+
+      const newBook = {
+        id: 'book-' + Date.now(),
+        title,
+        subtitle: subtitleInput || 'personal faves & memories',
+        theme: selectedNewBookTheme,
+        badgeEmoji: emojiMap[selectedNewBookTheme] || '📖',
+        spreads: [
+          {
+            id: 'spread-' + Date.now(),
+            leftArtist: createArtistProfile({
+              roleBadge: 'MAIN ARTIST',
+              name: 'ARTIST A',
+              nickname: 'FAVE',
+              signature: 'Artist A'
+            }),
+            rightArtist: createArtistProfile({
+              roleBadge: 'PARTNER / BANDMATE',
+              frameStyle: 'scallop',
+              name: 'ARTIST B',
+              nickname: 'DUO',
+              signature: 'Artist B'
+            })
+          }
+        ]
+      };
+
+      appState.books.push(newBook);
+      scheduleSave(true);
+      closeNewBookModal();
+      renderBookshelf();
+    }
+
+    function confirmDeleteBook(bookId) {
+      const book = appState.books.find((b) => b.id === bookId);
+      if (!book) return;
+      openConfirmModal(
+        `Delete "${book.title}"?`,
+        'All spreads inside this book will be removed from your browser.',
+        () => {
+          appState.books = appState.books.filter((b) => b.id !== bookId);
+          scheduleSave(true);
+          renderBookshelf();
+        }
+      );
+    }
+
+    /**
+     * =========================================================================
+     * 8. STAGE 3: TWO-PAGE SPIRAL SPREAD & INTERACTIVE STICKER DRAWER
+     * =========================================================================
+     */
+    function getActiveBook() {
+      return appState.books.find((b) => b.id === activeBookId) || appState.books[0];
+    }
+
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      updateEditModeUI();
+      renderJournalSpread();
+    }
+
+    function updateEditModeUI() {
+      const btn = document.getElementById('btn-toggle-mode');
+      const icon = document.getElementById('mode-icon');
+      const label = document.getElementById('mode-label');
+      const ribbon = document.getElementById('edit-mode-ribbon');
+      const board = document.getElementById('notebook-board');
+
+      if (isEditMode) {
+        btn.classList.remove('bg-rose-400', 'hover:bg-rose-500');
+        btn.classList.add('bg-[#84a654]', 'hover:bg-[#739346]');
+        icon.textContent = '✨';
+        label.textContent = 'Done Editing';
+        ribbon.classList.remove('hidden');
+        board.classList.add('edit-mode');
+      } else {
+        btn.classList.add('bg-rose-400', 'hover:bg-rose-500');
+        btn.classList.remove('bg-[#84a654]', 'hover:bg-[#739346]');
+        icon.textContent = '✏️';
+        label.textContent = 'Edit Page';
+        ribbon.classList.add('hidden');
+        board.classList.remove('edit-mode');
+      }
+    }
+
+    function changeSpread(delta) {
+      const book = getActiveBook();
+      if (!book) return;
+      const nextIdx = activeSpreadIndex + delta;
+      if (nextIdx >= 0 && nextIdx < book.spreads.length) {
+        activeSpreadIndex = nextIdx;
+        selectedStickerRef = null;
+        updateSelectedStickerControls();
+        renderJournalSpread();
+      }
+    }
+
+    function addNewSpread() {
+      const book = getActiveBook();
+      if (!book) return;
+      book.spreads.push({
+        id: 'spread-' + Date.now(),
+        leftArtist: createArtistProfile({
+          roleBadge: 'MAIN ARTIST',
+          name: 'NEW ARTIST',
+          nickname: 'NICKNAME',
+          signature: 'Signature'
+        }),
+        rightArtist: createArtistProfile({
+          roleBadge: 'PARTNER / BANDMATE',
+          frameStyle: 'scallop',
+          name: 'PARTNER / MEMBER',
+          nickname: 'NICKNAME',
+          signature: 'Signature'
+        })
+      });
+      activeSpreadIndex = book.spreads.length - 1;
+      isEditMode = true;
+      selectedStickerRef = null;
+      updateEditModeUI();
+      scheduleSave(true);
+      renderJournalSpread();
+    }
+
+    function confirmDeleteCurrentSpread() {
+      const book = getActiveBook();
+      if (!book) return;
+      if (book.spreads.length <= 1) {
+        showToast('A book needs at least 1 spread!', '📖');
+        return;
+      }
+      openConfirmModal(
+        'Remove this two-page spread?',
+        'This spread will be deleted from "' + book.title + '".',
+        () => {
+          book.spreads.splice(activeSpreadIndex, 1);
+          activeSpreadIndex = Math.max(0, activeSpreadIndex - 1);
+          selectedStickerRef = null;
+          scheduleSave(true);
+          renderJournalSpread();
+        }
+      );
+    }
+
+    /* ---------------- STICKER DRAWER LOGIC ---------------- */
+    function toggleStickerDrawer(forceState) {
+      isStickerDrawerOpen = typeof forceState === 'boolean' ? forceState : !isStickerDrawerOpen;
+      const drawer = document.getElementById('sticker-drawer');
+      if (isStickerDrawerOpen) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+        renderStickerDrawerGrid();
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      }
+    }
+
+    function setStickerTargetPage(side) {
+      stickerTargetPage = side;
+      const leftBtn = document.getElementById('target-page-left');
+      const rightBtn = document.getElementById('target-page-right');
+      if (side === 'left') {
+        leftBtn.className = 'px-3 py-1 rounded-full bg-white text-rose-500 font-grace text-base shadow-2xs transition';
+        rightBtn.className = 'px-3 py-1 rounded-full text-stone-600 font-grace text-base transition';
+      } else {
+        rightBtn.className = 'px-3 py-1 rounded-full bg-white text-[#6a8c3c] font-grace text-base shadow-2xs transition';
+        leftBtn.className = 'px-3 py-1 rounded-full text-stone-600 font-grace text-base transition';
+      }
+    }
+
+    function setStickerCategory(cat) {
+      activeStickerCategory = cat;
+      document.querySelectorAll('.sticker-cat-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-cat') === cat;
+        btn.className = isActive
+          ? 'sticker-cat-btn px-3 py-1 rounded-full bg-rose-400 text-white font-grace text-base whitespace-nowrap transition'
+          : 'sticker-cat-btn px-3 py-1 rounded-full bg-white/80 text-stone-700 font-grace text-base whitespace-nowrap transition';
+      });
+      renderStickerDrawerGrid();
+    }
+
+    function renderStickerDrawerGrid() {
+      const grid = document.getElementById('sticker-drawer-grid');
+      if (!grid) return;
+      const items = STICKER_CATALOG[activeStickerCategory] || [];
+      grid.innerHTML = items.map((item) => `
+        <button
+          type="button"
+          onclick="placeStickerFromDrawer('${item.id}')"
+          class="bg-white/80 hover:bg-white rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 shadow-2xs hover:scale-105 transition cursor-pointer min-h-[82px]"
+          title="Click to place ${escapeAttr(item.label)}"
+        >
+          <div class="flex items-center justify-center pointer-events-none">${item.html}</div>
+          <span class="font-grace text-sm text-stone-500 leading-none">${escapeHtml(item.label)}</span>
+        </button>
+      `).join('');
+    }
+
+    function findCatalogItemById(catalogId) {
+      for (const cat of Object.keys(STICKER_CATALOG)) {
+        const found = STICKER_CATALOG[cat].find((i) => i.id === catalogId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function placeStickerFromDrawer(catalogId) {
+      const artist = getArtistRef(stickerTargetPage);
+      if (!artist.placedStickers) artist.placedStickers = [];
+      const uid = 'st-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+      const offsetX = 28 + Math.round(Math.random() * 34);
+      const offsetY = 26 + Math.round(Math.random() * 36);
+      const initialRot = Math.round((Math.random() - 0.5) * 16);
+
+      artist.placedStickers.push({
+        uid,
+        catalogId,
+        x: offsetX,
+        y: offsetY,
+        scale: 1,
+        rotate: initialRot
+      });
+
+      selectedStickerRef = { side: stickerTargetPage, uid };
+      updateSelectedStickerControls();
+      scheduleSave(true);
+      renderJournalSpread();
+    }
+
+    function selectPlacedSticker(event, side, uid) {
+      event.stopPropagation();
+      selectedStickerRef = { side, uid };
+      setStickerTargetPage(side);
+      updateSelectedStickerControls();
+      renderJournalSpread();
+    }
+
+    function deselectSticker(event) {
+      if (selectedStickerRef) {
+        selectedStickerRef = null;
+        updateSelectedStickerControls();
+        renderJournalSpread();
+      }
+    }
+
+    function updateSelectedStickerControls() {
+      const bar = document.getElementById('selected-sticker-controls');
+      if (!bar) return;
+      if (selectedStickerRef) {
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+      } else {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+      }
+    }
+
+    function transformSelectedSticker(prop, delta) {
+      if (!selectedStickerRef) return;
+      const artist = getArtistRef(selectedStickerRef.side);
+      const st = (artist.placedStickers || []).find((s) => s.uid === selectedStickerRef.uid);
+      if (!st) return;
+
+      if (prop === 'scale') {
+        st.scale = Math.max(0.45, Math.min(2.2, Number((st.scale + delta).toFixed(2))));
+      } else if (prop === 'rotate') {
+        st.rotate = (st.rotate + delta) % 360;
+      }
+      scheduleSave(false);
+      renderJournalSpread();
+    }
+
+    function deleteSelectedSticker() {
+      if (!selectedStickerRef) return;
+      const artist = getArtistRef(selectedStickerRef.side);
+      artist.placedStickers = (artist.placedStickers || []).filter((s) => s.uid !== selectedStickerRef.uid);
+      selectedStickerRef = null;
+      updateSelectedStickerControls();
+      scheduleSave(true);
+      renderJournalSpread();
+    }
+
+    // Pointer Dragging for Placed Stickers on Left/Right Journal Pages
+    let activeDragState = null;
+
+    function startStickerDrag(event, side, uid) {
+      event.stopPropagation();
+      selectedStickerRef = { side, uid };
+      updateSelectedStickerControls();
+
+      const pageEl = document.getElementById(side === 'left' ? 'page-left' : 'page-right');
+      const artist = getArtistRef(side);
+      const stickerObj = (artist.placedStickers || []).find((s) => s.uid === uid);
+      if (!pageEl || !stickerObj) return;
+
+      const rect = pageEl.getBoundingClientRect();
+      activeDragState = {
+        side,
+        uid,
+        pageRect: rect,
+        startClientX: event.clientX,
+        startClientY: event.clientY,
+        origX: stickerObj.x,
+        origY: stickerObj.y,
+        el: event.currentTarget
+      };
+    }
+
+    window.addEventListener('pointermove', (event) => {
+      if (!activeDragState) return;
+      const dxPct = ((event.clientX - activeDragState.startClientX) / activeDragState.pageRect.width) * 100;
+      const dyPct = ((event.clientY - activeDragState.startClientY) / activeDragState.pageRect.height) * 100;
+
+      const nextX = Math.max(0, Math.min(88, activeDragState.origX + dxPct));
+      const nextY = Math.max(0, Math.min(88, activeDragState.origY + dyPct));
+
+      const artist = getArtistRef(activeDragState.side);
+      const stickerObj = (artist.placedStickers || []).find((s) => s.uid === activeDragState.uid);
+      if (stickerObj) {
+        stickerObj.x = Number(nextX.toFixed(1));
+        stickerObj.y = Number(nextY.toFixed(1));
+        activeDragState.el.style.left = stickerObj.x + '%';
+        activeDragState.el.style.top = stickerObj.y + '%';
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (activeDragState) {
+        activeDragState = null;
+        scheduleSave(false);
+      }
+    });
+
+    /* ---------------- SPREAD RENDERING ---------------- */
+    function renderJournalSpread() {
+      const book = getActiveBook();
+      if (!book) return;
+
+      if (activeSpreadIndex >= book.spreads.length) {
+        activeSpreadIndex = Math.max(0, book.spreads.length - 1);
+      }
+
+      const spread = book.spreads[activeSpreadIndex];
+      document.getElementById('active-book-badge').textContent = `${book.badgeEmoji || '📖'} ${book.title}`;
+      document.getElementById('spread-indicator').textContent = `Spread ${activeSpreadIndex + 1} of ${book.spreads.length}`;
+      document.getElementById('btn-prev-spread').disabled = activeSpreadIndex === 0;
+      document.getElementById('btn-next-spread').disabled = activeSpreadIndex === book.spreads.length - 1;
+
+      document.getElementById('page-left').innerHTML = buildArtistPageHTML(spread.leftArtist, 'left');
+      document.getElementById('page-right').innerHTML = buildArtistPageHTML(spread.rightArtist, 'right');
+    }
+
+    function buildArtistPageHTML(artist, side) {
+      const isLeft = side === 'left';
+      const pageBgClass = isLeft ? 'bg-lined-paper' : 'bg-grid-paper';
+      const isDigicam = artist.frameStyle === 'digicam';
+
+      // Render Placed Stickers on This Page
+      const placedStickersHtml = (artist.placedStickers || []).map((st) => {
+        const catItem = findCatalogItemById(st.catalogId);
+        if (!catItem) return '';
+        const isSelected = selectedStickerRef && selectedStickerRef.side === side && selectedStickerRef.uid === st.uid;
+        return `
+          <div
+            onpointerdown="startStickerDrag(event, '${side}', '${st.uid}')"
+            onclick="selectPlacedSticker(event, '${side}', '${st.uid}')"
+            style="left: ${st.x}%; top: ${st.y}%; transform: scale(${st.scale}) rotate(${st.rotate}deg);"
+            class="placed-sticker-node ${isSelected ? 'selected-sticker' : ''}"
+            title="Drag to move · Click to resize/rotate"
+          >
+            ${catItem.html}
+          </div>
+        `;
+      }).join('');
+
+      // Render Bottom-Left Photodumps
+      const photodumpsHtml = artist.photodumps.map((pd, idx) => {
+        const rot = idx % 2 === 0 ? '-rotate-2' : 'rotate-2';
+        const cardClass = idx % 2 === 0 ? 'soft-polaroid' : 'soft-matcha-card';
+        return `
+          <div class="relative group ${cardClass} ${rot} hover:scale-105 hover:z-10">
+            <div class="washi-tape ${idx % 2 === 0 ? 'washi-matcha-plaid' : 'washi-pink-dots'} w-14 h-3.5 mx-auto -mt-3.5 mb-1.5"></div>
+            <div
+              onclick="${isEditMode ? `triggerImageUpload('${side}', 'photodump', ${idx})` : `openLightbox('${pd.src}', '${escapeAttr(pd.caption)}')`}"
+              class="w-full h-24 sm:h-28 rounded-2xl overflow-hidden bg-stone-50 cursor-pointer relative"
+            >
+              <img src="${pd.src}" alt="${escapeAttr(pd.caption)}" class="w-full h-full object-cover" />
+              ${isEditMode ? `
+                <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white font-grace text-lg transition">
+                  📷 Replace
+                </div>
+              ` : ''}
+            </div>
+            <input
+              type="text"
+              value="${escapeAttr(pd.caption)}"
+              ${isEditMode ? '' : 'readonly'}
+              oninput="updatePhotodumpCaption('${side}', ${idx}, this.value)"
+              class="journal-input mt-1.5 text-center font-grace text-base text-stone-600"
+            />
+            ${isEditMode && artist.photodumps.length > 1 ? `
+              <button onclick="removePhotodump('${side}', ${idx})" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-400 text-white text-xs flex items-center justify-center shadow-sm hover:bg-rose-500">
+                ✕
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Render Bottom-Right Series / Musics List
+      const bulletIcons = ['🍏', '🍓', '🧸', '🍀', '✨', '🎧'];
+      const worksHtml = artist.worksList.map((item, idx) => {
+        const icon = bulletIcons[idx % bulletIcons.length];
+        return `
+          <li class="flex items-center gap-2 group">
+            <span class="text-base select-none">${icon}</span>
+            <input
+              type="text"
+              value="${escapeAttr(item)}"
+              ${isEditMode ? '' : 'readonly'}
+              oninput="updateWorkItem('${side}', ${idx}, this.value)"
+              class="journal-input flex-1 font-grace text-xl text-stone-800 leading-snug"
+            />
+            ${isEditMode ? `
+              <button onclick="removeWorkItem('${side}', ${idx})" class="text-rose-400 hover:text-rose-600 text-sm px-1">✕</button>
+            ` : ''}
+          </li>
+        `;
+      }).join('');
+
+      return `
+        <div class="${pageBgClass} rounded-[24px] p-3.5 sm:p-5 h-full flex flex-col justify-between relative">
+          
+          <!-- Freeform Placed Stickers Layer -->
+          ${placedStickersHtml}
+
+          <!-- Page Header Strip -->
+          <div class="flex items-center justify-between gap-2 mb-3.5 pb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="px-3.5 py-0.5 rounded-full ${isLeft ? 'bg-pink-100/90 text-rose-600' : 'bg-[#e6f3d2] text-[#5e7c33]'} font-grace text-base tracking-wider uppercase">
+                ${escapeHtml(artist.roleBadge)}
+              </span>
+              ${isEditMode ? `
+                <button onclick="toggleHeroFrameStyle('${side}')" class="px-3 py-0.5 rounded-full bg-white shadow-2xs font-grace text-sm text-stone-600 hover:bg-stone-50 transition">
+                  🖼️ Frame: ${isDigicam ? 'Digicam' : 'Soft Polaroid'}
+                </button>
+              ` : ''}
+            </div>
+            <span class="font-signature text-2xl text-stone-400">
+              ${isLeft ? 'page · 01' : 'page · 02'}
+            </span>
+          </div>
+
+          <!-- MAIN QUADRANT + MIDDLE HERO GRID -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch flex-1">
+            
+            <!-- LEFT/CENTER COLUMN (7 cols): Top-L Data -> Middle Hero -> Bottom-L Photodumps -->
+            <div class="md:col-span-7 flex flex-col justify-between gap-4">
+              
+              <!-- 1. TOP-LEFT (Top-L): THEIR DATA (PERSONAL ID CARD) -->
+              <div class="personal-id-card p-3.5 sm:p-4 relative">
+                <span class="absolute -top-3 right-4 text-2xl select-none rotate-12">📎</span>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-instrument text-2xl text-rose-400 tracking-wide">PERSONAL ID · THEIR DATA</span>
+                  <span class="font-grace text-sm text-stone-400">ARCHIVE CARD</span>
+                </div>
+
+                <div class="grid grid-cols-12 gap-x-2 gap-y-1 items-center">
+                  <span class="col-span-4 font-grace text-rose-400 text-lg">NAME</span>
+                  <div class="col-span-8">
+                    <input type="text" value="${escapeAttr(artist.data.name)}" ${isEditMode ? '' : 'readonly'} oninput="updateArtistData('${side}', 'name', this.value)" class="journal-input font-instrument text-2xl font-bold text-stone-800" />
+                  </div>
+
+                  <span class="col-span-4 font-grace text-rose-400 text-lg">NICKNAME</span>
+                  <div class="col-span-8">
+                    <input type="text" value="${escapeAttr(artist.data.nickname)}" ${isEditMode ? '' : 'readonly'} oninput="updateArtistData('${side}', 'nickname', this.value)" class="journal-input font-grace text-xl text-stone-800" />
+                  </div>
+
+                  <span class="col-span-4 font-grace text-rose-400 text-lg">BIRTHDAY</span>
+                  <div class="col-span-8">
+                    <input type="text" value="${escapeAttr(artist.data.dob)}" ${isEditMode ? '' : 'readonly'} oninput="updateArtistData('${side}', 'dob', this.value)" class="journal-input font-grace text-xl text-stone-800" />
+                  </div>
+
+                  <span class="col-span-4 font-grace text-rose-400 text-lg">PRONOUNS</span>
+                  <div class="col-span-8">
+                    <input type="text" value="${escapeAttr(artist.data.pronouns)}" ${isEditMode ? '' : 'readonly'} oninput="updateArtistData('${side}', 'pronouns', this.value)" class="journal-input font-grace text-xl text-stone-800" />
+                  </div>
+                </div>
+
+                <div class="mt-2 pt-1.5 flex items-center justify-between">
+                  <input type="text" value="${escapeAttr(artist.data.signature)}" ${isEditMode ? '' : 'readonly'} oninput="updateArtistData('${side}', 'signature', this.value)" class="journal-input font-signature text-3xl text-stone-800 max-w-[180px]" />
+                  <span class="font-grace text-xs text-rose-400 tracking-widest uppercase">SIGNATURE</span>
+                </div>
+              </div>
+
+              <!-- 2. CENTER / MIDDLE: MAIN ARTIST HERO PHOTO -->
+              <div class="relative my-auto py-1">
+                <div class="${isLeft ? 'bg-gingham-pink' : 'bg-gingham-matcha'} rounded-[28px] p-3.5 shadow-xs relative">
+                  <div class="washi-tape ${isLeft ? 'washi-matcha-plaid' : 'washi-pink-dots'} w-28 h-5 mx-auto -mt-5 mb-2"></div>
+
+                  <div class="${isDigicam ? 'digicam-frame' : 'soft-polaroid'} mx-auto max-w-[300px] relative group">
+                    ${isDigicam ? `
+                      <div class="flex items-center justify-between text-[10px] text-stone-500 font-mono mb-1.5 px-1">
+                        <span>● REC [HD]</span>
+                        <span>ISO 400 · 1/125</span>
+                      </div>
+                    ` : ''}
+
+                    <div
+                      onclick="${isEditMode ? `triggerImageUpload('${side}', 'hero')` : `openLightbox('${artist.heroPhoto}', '${escapeAttr(artist.heroCaption)}')`}"
+                      class="w-full h-52 sm:h-56 rounded-[18px] overflow-hidden bg-stone-50 cursor-pointer relative"
+                    >
+                      <img src="${artist.heroPhoto}" alt="${escapeAttr(artist.data.name)}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+                      
+                      ${isEditMode ? `
+                        <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white font-grace text-2xl transition">
+                          <span>📷 Upload Photo</span>
+                          <span class="text-sm font-sans opacity-90">JPG, PNG, WEBP</span>
+                        </div>
+                      ` : ''}
+                    </div>
+
+                    <div class="mt-2.5 text-center">
+                      <input
+                        type="text"
+                        value="${escapeAttr(artist.heroCaption)}"
+                        ${isEditMode ? '' : 'readonly'}
+                        oninput="updateHeroCaption('${side}', this.value)"
+                        class="journal-input text-center font-grace text-xl ${isDigicam ? 'text-stone-700' : 'text-rose-500'}"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. BOTTOM-LEFT (Bottom-L): THEIR PHOTODUMPS -->
+              <div class="bg-[#fffefb]/90 rounded-[24px] p-3.5 shadow-2xs">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="font-eagle text-base sm:text-lg text-stone-700 flex items-center gap-1.5">
+                    <span>🎞️</span> Their Photodumps
+                  </span>
+                  ${isEditMode && artist.photodumps.length < 4 ? `
+                    <button onclick="addNewPhotodumpSlot('${side}')" class="px-3 py-0.5 rounded-full bg-pink-100 hover:bg-pink-200 text-rose-600 font-grace text-base transition">
+                      + Add Photo
+                    </button>
+                  ` : `
+                    <span class="font-grace text-base text-stone-400">tap to zoom</span>
+                  `}
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  ${photodumpsHtml}
+                </div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN (5 cols): TOP-RIGHT TO BOTTOM-RIGHT (DISCOVERY & SERIES/MUSICS) -->
+            <div class="md:col-span-5 flex flex-col justify-between gap-3.5 bg-[#fffefb]/95 rounded-[26px] p-4 shadow-2xs relative">
+              <div class="washi-tape washi-cream-stripe w-24 h-4 mx-auto -mt-5"></div>
+
+              <!-- TOP-R: DISCOVERY NOTE (Covered By Your Grace — Beth Ellen Removed) -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <h3 class="font-instrument text-2xl sm:text-3xl text-stone-800 flex items-center gap-1.5">
+                    <span>💌</span> Discovery Note
+                  </h3>
+                  <span class="font-signature text-2xl text-rose-400">memories</span>
+                </div>
+                <div class="bg-lined-paper rounded-2xl p-3">
+                  <textarea
+                    rows="5"
+                    ${isEditMode ? '' : 'readonly'}
+                    oninput="updateDiscoveryNote('${side}', this.value)"
+                    class="journal-input font-grace text-xl leading-[28px] text-stone-700 resize-none w-full"
+                  >${escapeHtml(artist.discoveryNote)}</textarea>
+                </div>
+              </div>
+
+              <!-- Soft Matcha Divider Pill -->
+              <div class="py-1.5 px-3 rounded-full bg-[#eef6e1] text-center">
+                <span class="font-grace text-lg text-[#5b7831] tracking-wide">
+                  ★ SERIES · MUSICS · ICONIC ERAS ★
+                </span>
+              </div>
+
+              <!-- BOTTOM-R: SERIES & PLAYLIST -->
+              <div class="flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <h4 class="font-instrument text-2xl sm:text-3xl text-stone-800">Series &amp; Playlist</h4>
+                    ${isEditMode ? `
+                      <button onclick="addWorkItem('${side}')" class="px-2.5 py-0.5 rounded-full bg-[#e2f0cb] hover:bg-[#d2e6b3] text-stone-700 font-grace text-base">
+                        + Add Line
+                      </button>
+                    ` : ''}
+                  </div>
+                  <ul class="space-y-1.5">
+                    ${worksHtml}
+                  </ul>
+                </div>
+
+                <!-- Signature Sign-off -->
+                <div class="mt-4 pt-2 flex items-center justify-between">
+                  <span class="font-grace text-base text-stone-400">✿ saved locally</span>
+                  <span class="font-signature text-3xl text-stone-700">${escapeHtml(artist.data.signature)}</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 9. INLINE EDITING & PHOTO UPLOAD MUTATORS
+     * =========================================================================
+     */
+    function getArtistRef(side) {
+      const book = getActiveBook();
+      const spread = book.spreads[activeSpreadIndex];
+      return side === 'left' ? spread.leftArtist : spread.rightArtist;
+    }
+
+    function updateArtistData(side, field, value) {
+      getArtistRef(side).data[field] = value;
+      scheduleSave(false);
+    }
+
+    function updateHeroCaption(side, value) {
+      getArtistRef(side).heroCaption = value;
+      scheduleSave(false);
+    }
+
+    function toggleHeroFrameStyle(side) {
+      const artist = getArtistRef(side);
+      artist.frameStyle = artist.frameStyle === 'digicam' ? 'scallop' : 'digicam';
+      scheduleSave(true);
+      renderJournalSpread();
+    }
+
+    function updateDiscoveryNote(side, value) {
+      getArtistRef(side).discoveryNote = value;
+      scheduleSave(false);
+    }
+
+    function updateWorkItem(side, index, value) {
+      getArtistRef(side).worksList[index] = value;
+      scheduleSave(false);
+    }
+
+    function addWorkItem(side) {
+      getArtistRef(side).worksList.push('New Favorite Song / Drama');
+      scheduleSave(true);
+      renderJournalSpread();
+    }
+
+    function removeWorkItem(side, index) {
+      getArtistRef(side).worksList.splice(index, 1);
+      scheduleSave(true);
+      renderJournalSpread();
+    }
+
+    function updatePhotodumpCaption(side, index, value) {
+      const artist = getArtistRef(side);
+      if (artist.photodumps[index]) {
+        artist.photodumps[index].caption = value;
+        scheduleSave(false);
+      }
+    }
+
+    function addNewPhotodumpSlot(side) {
+      const artist = getArtistRef(side);
+      if (artist.photodumps.length >= 4) return;
+      artist.photodumps.push({
+        id: 'pd-' + Date.now(),
+        src: makeSmoothPlaceholderSVG('New Photo', 'click to upload', '📸', '#fde8ef', '#d97a98'),
+        caption: 'memory note'
+      });
+      scheduleSave(true);
+      renderJournalSpread();
+    }
+
+    function removePhotodump(side, index) {
+      const artist = getArtistRef(side);
+      if (artist.photodumps.length <= 1) return;
+      artist.photodumps.splice(index, 1);
+      scheduleSave(true);
+      renderJournalSpread();
+    }
+
+    function triggerImageUpload(side, targetType, photodumpIndex = 0) {
+      pendingUploadCallback = async (file) => {
+        try {
+          showToast('Compressing & saving photo...', '📷');
+          const compressedDataUrl = await compressImageFile(file, 1000, 0.85);
+          const artist = getArtistRef(side);
+          if (targetType === 'hero') {
+            artist.heroPhoto = compressedDataUrl;
+          } else if (targetType === 'photodump' && artist.photodumps[photodumpIndex]) {
+            artist.photodumps[photodumpIndex].src = compressedDataUrl;
+          }
+          scheduleSave(true);
+          renderJournalSpread();
+        } catch (err) {
+          console.error('Upload error:', err);
+          showToast('Could not read that image', '⚠️');
+        }
+      };
+      const input = document.getElementById('global-image-input');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('global-image-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file && pendingUploadCallback) {
+        pendingUploadCallback(file);
+        pendingUploadCallback = null;
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 10. PORTABLE JSON BACKUP EXPORT & IMPORT
+     * =========================================================================
+     */
+    function exportBackupJSON() {
+      try {
+        const payload = {
+          app: 'get-to-know-my-artists-v2',
+          exportedAt: new Date().toISOString(),
+          archive: appState
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `my-artists-journal-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Backup downloaded!', '💾');
+      } catch (err) {
+        console.error('Export failed:', err);
+        showToast('Export failed', '⚠️');
+      }
+    }
+
+    function triggerImportJSON() {
+      const input = document.getElementById('global-json-input');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('global-json-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const importedArchive = parsed.archive || parsed;
+          if (!importedArchive || !Array.isArray(importedArchive.books)) {
+            throw new Error('Invalid backup structure');
+          }
+          if (!importedArchive.cover) {
+            importedArchive.cover = createDefaultArchive().cover;
+          }
+          appState = importedArchive;
+          scheduleSave(true);
+          if (currentStage === 'cover') renderCoverPoster();
+          else if (currentStage === 'bookshelf') renderBookshelf();
+          else renderJournalSpread();
+          showToast('Scrapbook restored!', '✨');
+        } catch (err) {
+          console.error('Import error:', err);
+          showToast('Invalid JSON backup file', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    /**
+     * =========================================================================
+     * 11. UI HELPERS (Lightbox, Confirm Modal, Toast, Escaping)
+     * =========================================================================
+     */
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openConfirmModal(title, desc, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      pendingConfirmCallback = onConfirm;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingConfirmCallback = null;
+    }
+
+    document.getElementById('confirm-action-btn').addEventListener('click', () => {
+      if (pendingConfirmCallback) pendingConfirmCallback();
+      closeConfirmModal();
+    });
+
+    let toastTimer = null;
+    function showToast(message, icon = '🍓') {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      banner.classList.remove('opacity-0', 'translate-y-4');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /**
+     * =========================================================================
+     * 12. BOOTSTRAP ON WINDOW LOAD
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', async () => {
+      const saved = await loadArchiveFromDB();
+      if (saved && Array.isArray(saved.books) && saved.books.length > 0) {
+        if (!saved.cover) saved.cover = createDefaultArchive().cover;
+        appState = saved;
+      } else {
+        appState = createDefaultArchive();
+        scheduleSave(false);
+      }
+      showStage('cover');
+    });
+  </script>
+</body>
+</html>
